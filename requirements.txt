@@ -1,0 +1,8 @@
+# visualisation pipeline (scripts/)
+numpy
+pandas
+netCDF4
+shapely      # make_basemap.py only
+certifi      # HTTPS certificates for downloads
+# exploratory notebook (analysis/) additionally uses
+# xarray matplotlib argopy cartopy
