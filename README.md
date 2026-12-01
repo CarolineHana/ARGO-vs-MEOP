@@ -19,7 +19,9 @@ How does the sampling differ when the instrument chooses where to go (a seal) ve
 
 ## Interactive visualisation
 
-Open **`index.html`** in a browser. It is a single self-contained file with all the data inlined. An internet connection is only needed for the web font.
+**▶ Live page: https://carolinehana.github.io/ARGO-vs-MEOP/**
+
+You can also open **`index.html`** locally. It is a single self-contained file with all the data inlined. An internet connection is only needed for the web font.
 
 The page follows one US core Argo float (**5906239**) and one northern elephant seal (**ft32-TSL-727-22**) through 2023. These two were chosen because their paths cross. Their closest pair of profiles was taken **36 km and 1.2 days apart** (2–4 May 2023, off northern California).
 
