@@ -1,8 +1,12 @@
 # visualisation pipeline (scripts/)
 numpy
 pandas
-netCDF4
-shapely      # make_basemap.py only
-certifi      # HTTPS certificates for downloads
-# exploratory notebook (analysis/) additionally uses
-# xarray matplotlib argopy cartopy
+netCDF4==1.7.2   # newest netCDF4 has no prebuilt wheel for some Macs; 1.7.2 installs cleanly
+shapely          # make_basemap.py only
+certifi          # HTTPS certificates for downloads
+
+# exploratory notebook (analysis/argo_vs_meop_sampling.ipynb)
+xarray
+matplotlib
+argopy==1.5.0    # version the notebook's Argo download was tested with
+cartopy
