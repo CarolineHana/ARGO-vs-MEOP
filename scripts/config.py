@@ -20,9 +20,9 @@ GDAC = "https://data-argo.ifremer.fr"
 # Platforms compared (chosen with find_overlap.py)
 ARGO_WMO = "5906239"            # US core Argo float (AOML), APEX, deployed 2020-02-29
 ARGO_DAC = "aoml"
-ARGO_MATCH_CYCLE = 74           # 2022-02-28 profile closest to the seal
-SEAL_TAG = "ct169-595-21"       # northern elephant seal, CTD-SRDL, MEOP-CTD USA (Feb-May 2022 trip)
-SEAL_MATCH_INDEX = 23           # 2022-03-01 profile (31 km / 1.0 day from the float profile)
+ARGO_MATCH_CYCLE = 81           # 2022-05-09 profile closest to the seal
+SEAL_TAG = "ct169-593-21"       # northern elephant seal, CTD-SRDL, MEOP-CTD USA (Feb-May 2022 trip)
+SEAL_MATCH_INDEX = 290          # 2022-05-08 profile (75 km / 11 hours from the float profile)
 
 
 def download(url, path):

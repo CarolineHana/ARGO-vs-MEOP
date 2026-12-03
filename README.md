@@ -23,9 +23,9 @@ How does the sampling differ when the instrument chooses where to go (a seal) ve
 
 You can also open **`index.html`** locally. It is a single self-contained file with all the data inlined. An internet connection is only needed for the web font.
 
-The page follows one US core Argo float (**5906239**) and one northern elephant seal (**ct169-595-21**) through 2022. These two were chosen because their paths cross offshore. Their closest pair of profiles was taken **31 km and 1.0 day apart** (28 Feb – 1 Mar 2022, about 40°N 128°W, off northern California).
+The page follows one US core Argo float (**5906239**) and one northern elephant seal (**ct169-593-21**) through 2022. The seal's foraging trip crosses the float's drift area off northern California. Their closest pair of profiles was taken **75 km and 11 hours apart** (8–9 May 2022, about 39°N 127°W), as the seal swam back towards Año Nuevo. The seal also passed within 12 km of a spot the float had profiled earlier in the year.
 
-The page opens on a short intro page (question, data and method) with a **Start viewing** button that fades into the visualisation. A **How to use this** panel in the top bar explains Movement, Profiles, Cycle, Closest pair, the T–S diagram and the timelines.
+The page opens on a short, semi-transparent intro (question, data and method) over the map, with a **Start viewing** button that fades into the visualisation. A **How to use this** panel in the top bar explains Movement, Profiles, Cycle, Closest pair, the T–S diagram and the timelines.
 
 ![Intro page](docs/images/ui_intro.png)
 
@@ -53,21 +53,21 @@ The page opens on a short intro page (question, data and method) with a **Start 
 
 ## What the comparison shows (2022)
 
-| | Argo float 5906239 | Elephant seal ct169-595-21 |
+| | Argo float 5906239 | Elephant seal ct169-593-21 |
 |---|---|---|
-| Profiles in 2022 | 36 (one every 10 days) | 238 (about 3 per day, 22 Feb – 5 May) |
-| Distance travelled | ≈ 1,340 km in a year | ≈ 2,940 km in 10 weeks |
-| Profile depth | 0–2000 dbar | 0–≈1000 dbar (median ≈ 300) |
+| Profiles in 2022 | 36 (one every 10 days) | 313 (about 3 per day, 16 Feb – 15 May) |
+| Distance travelled | ≈ 1,340 km in a year | ≈ 5,740 km in 3 months |
+| Profile depth | 0–2000 dbar | 0–≈880 dbar |
 | Levels per profile | ≈ 500 (2–4 dbar spacing) | 8–16 (compressed for satellite transfer) |
-| Path | passive drift in eddies off northern California (39–41.5°N) | directed foraging trip from Año Nuevo out to 129°W and up to 44°N |
+| Path | passive drift in eddies off northern California (39–41.5°N) | directed foraging trip from Año Nuevo out to 143°W, 47°N and back |
 
 The float gives deep, high-resolution but sparse profiles that stay in one area. The seal gives shallow, coarse but dense profiles spread over a large area, including the coastal upwelling region and the frontal zones.
 
 **Notes on platform selection.** The pair was chosen with `scripts/find_overlap.py` and a wider ranking of every US float against every 2022 seal track (closest profile pair, scored as km + 20 km per day).
-- Of the five US-tagged seals with 2022 profiles, only ct169-593-21 and ct169-595-21 have calibrated (adjusted) temperature *and* salinity in the MEOP-CTD release. ct169-597-21 has no adjusted values and ct169-598-21 has no salinity.
+- Of the five US-tagged seals with 2022 profiles, three have calibrated (adjusted) temperature *and* salinity in the MEOP-CTD release: ct169-593-21, ct169-595-21 and ct169-594-21 (which never comes within about 270 km of the float). ct169-597-21 has no adjusted values and ct169-598-21 has no salinity.
 - Several floats pass closer to ct169-593-21 (for example 5904490, 14 km and 3 hours apart, and 4902314), but their 2022 salinity is flagged bad (QC 4), so they cannot be shown in the salinity section or T–S diagram.
 - BGC floats 4903026 and 5906507 sit off Monterey Bay, where the seals pass when they leave Año Nuevo. That overlap only covers the seals' departure, and the early profiles are shallow test profiles.
-- 5906239 is a US core float (deployed 2020) with good salinity all year. Its drift area off northern California lies inside ct169-595-21's foraging range.
+- 5906239 is a US core float (deployed 2020) with good salinity all year. Seal ct169-595-21 comes closer to it (31 km, 1 day apart), but ct169-593-21 was chosen because its longer trip reaches far into the open North Pacific (143°W, 47°N).
 
 ## Repository layout
 

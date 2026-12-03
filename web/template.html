@@ -72,20 +72,18 @@ body{background:var(--bg);color:var(--txt);font:13px/1.35 "Roboto Condensed","Ar
 .tip{position:fixed;pointer-events:none;background:#0f1d24;color:var(--txt);border:1px solid rgba(255,255,255,.18);padding:6px 9px;font-size:12px;display:none;z-index:60;max-width:320px}
 .tip .k{color:var(--txt2)}
 /* intro page */
-#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 30% 20%,#22404f 0%,#13222a 70%);display:flex;align-items:center;justify-content:center;overflow:auto;padding:40px 24px;transition:opacity .9s ease}
+#intro{position:fixed;inset:0;z-index:100;background:rgba(19,34,42,.6);display:flex;align-items:center;justify-content:center;overflow:auto;padding:40px 24px;transition:opacity .9s ease}
 #intro.out{opacity:0;pointer-events:none}
-.intro-card{max-width:760px;font-size:16px;line-height:1.55;color:var(--txt);margin:auto}
+.intro-card{max-width:620px;font-size:16px;line-height:1.55;color:var(--txt);margin:auto;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .intro-card .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--yel);margin:0 0 10px}
 .intro-card h1{font-size:40px;font-weight:300;line-height:1.15;margin:0 0 18px;color:#fff}
 .intro-card p{margin:0 0 14px}
-.intro-card dl{display:grid;grid-template-columns:110px 1fr;gap:10px 18px;margin:22px 0 28px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14.5px}
+.intro-card dl{display:grid;grid-template-columns:90px 1fr;gap:8px 16px;margin:20px 0 26px;padding:16px 0;border-top:1px solid rgba(255,255,255,.25);border-bottom:1px solid rgba(255,255,255,.25);font-size:15px}
 .intro-card dt{color:var(--yel);letter-spacing:.12em;text-transform:uppercase;font-size:12.5px;padding-top:2px}
-.intro-card dd{margin:0;color:var(--txt2)}
+.intro-card dd{margin:0;color:#d3e2e8}
 .intro-card dd b{color:var(--txt);font-weight:400}
 .start{appearance:none;border:none;background:var(--yel);color:#13222a;font:700 15px "Roboto Condensed",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:13px 30px;border-radius:26px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .15s}
 .start:hover,.start:focus-visible{transform:translateY(-1px);outline:2px solid #fff;outline-offset:3px}
-#app{transition:opacity .9s ease .25s}
-body.intro #app{opacity:0}
 /* help panel */
 .helpbtn{appearance:none;border:1px solid rgba(255,255,255,.45);background:none;color:#fff;font:inherit;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:2px 10px;border-radius:12px;cursor:pointer}
 .helpbtn:hover,.helpbtn[aria-expanded="true"]{background:rgba(255,255,255,.14)}
@@ -108,11 +106,11 @@ button.info:focus-visible,.zoom button:focus-visible{outline:2px solid var(--yel
   <div class="intro-card">
     <p class="kicker">Ocean sensing · Northeast Pacific · <span class="yr"></span></p>
     <h1 id="introTitle">A drifting robot and a diving seal measure the same ocean</h1>
-    <p><b>Argo floats</b> are robotic instruments that drift with the currents. About every 10 days they sink to 2,000 m and rise back to the surface, measuring temperature and salinity on the way up. <b>Northern elephant seals</b> from Año Nuevo, California, carry small CTD tags on their heads that record the same properties during their deep foraging dives. This page lets you compare where each one travels, how deep and how often it samples, and what water it measures.</p>
+    <p>An <b>Argo float</b> drifts with the currents, profiling to 2,000 m every 10 days. An <b>elephant seal</b> carries a sensor tag on its foraging dives. Compare where each goes and what it measures.</p>
     <dl>
-      <dt>Question</dt><dd>How does ocean sampling differ when the ocean carries the instrument (a float) and when the instrument chooses where to go (a seal)?</dd>
-      <dt>Data</dt><dd><b>Argo float <span class="aid"></span></b>, a US core float (Argo GDAC, adjusted values, QC 1–2), and <b>elephant seal <span class="sid"></span></b> (MEOP-CTD USA, adjusted values, QC 1 or 8). All profiles are from <span class="yr"></span>.</dd>
-      <dt>Method</dt><dd>Every US float was ranked against every <span class="yr"></span> seal track with calibrated data by its closest profile pair in space and time. Floats with failed salinity sensors were left out. This pair's paths cross offshore: the closest profiles are <b id="introPair"></b>. Profiles are interpolated to a 10 dbar grid for the section plots.</dd>
+      <dt>Question</dt><dd>How does sampling differ when the ocean carries the instrument versus when the instrument chooses where to go?</dd>
+      <dt>Data</dt><dd>Float <span class="aid"></span> (Argo) and seal <span class="sid"></span> (MEOP-CTD), <span class="yr"></span>.</dd>
+      <dt>Method</dt><dd>Paths matched by closest profile pair: <b id="introPair"></b>.</dd>
     </dl>
     <button class="start" id="startBtn">Start viewing</button>
   </div>
@@ -219,7 +217,7 @@ infoEl.addEventListener('blur',hideTip);
 document.querySelectorAll('.yr').forEach(e=>e.textContent=YR);
 document.querySelectorAll('.aid').forEach(e=>e.textContent=A.id);
 document.querySelectorAll('.sid').forEach(e=>e.textContent=S.id);
-document.getElementById('introPair').textContent=`${Math.round(dPair)} km and ${dDays.toFixed(1)} days apart (${fmtDate(tA)} / ${fmtDate(tS)})`;
+document.getElementById('introPair').textContent=`${Math.round(dPair)} km and ${dDays<1?Math.round(dDays*24)+' hours':dDays.toFixed(1)+' days'} apart`;
 const intro=document.getElementById('intro'), app=document.getElementById('app'), startBtn=document.getElementById('startBtn');
 startBtn.addEventListener('click',()=>{intro.classList.add('out');document.body.classList.remove('intro');app.removeAttribute('aria-hidden');
   setTimeout(()=>{intro.style.display='none';document.querySelector('.tab').focus({preventScroll:true});},950);});
@@ -392,14 +390,15 @@ function frame(cell,o){
 const dateTicks=pw=>MO.map((l,i)=>[Date.UTC(YR,i,1),l]).filter((_,i)=>pw>430||i%2===0);
 
 let selT=tS, gProg=1;
-const pick=plat=>{let i=-1;plat.prof.forEach((p,j)=>{if(td(p.t)<=selT)i=j;});return i;};
+let pairMode=true; // show the matched profiles of the closest pair
+const pick=plat=>{if(pairMode){const m=plat.prof.findIndex(p=>p.match);if(m>=0)return m;}let i=-1;plat.prof.forEach((p,j)=>{if(td(p.t)<=selT)i=j;});return i;};
 const PS0=td(A.prof[0].t), PS1=td(A.prof[A.prof.length-1].t);
 let sdeb;
 const profTL=makeTimeline(document.getElementById('profTL'),{t0:W0,t1:W1,min:PS0,max:PS1,get:()=>selT,
-  set:t=>{selT=t;profTL.update(t);document.getElementById('profDate').textContent=fmtDate(t);clearTimeout(sdeb);sdeb=setTimeout(()=>setSel(t),90);},
+  set:t=>{pairMode=false;selT=t;profTL.update(t);document.getElementById('profDate').textContent=fmtDate(t);clearTimeout(sdeb);sdeb=setTimeout(()=>setSel(t),90);},
   ticks:[...A.prof.map(p=>({t:td(p.t),c:COL.argo,y:40})),...S.prof.map(p=>({t:td(p.t),c:COL.seal,y:46}))]});
 function setSel(t){selT=Math.max(PS0,Math.min(PS1,t)); document.getElementById('profDate').textContent=fmtDate(selT); profTL.update(selT); rows.forEach(r=>r.build());}
-document.getElementById('closest').addEventListener('click',()=>setSel(tS));
+document.getElementById('closest').addEventListener('click',()=>{pairMode=true;setSel(tS);});
 
 function makeRow(container,cfg){
   let raw,n,ord,ph,tot,rec,R=null;
