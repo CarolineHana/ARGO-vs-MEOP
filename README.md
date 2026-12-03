@@ -23,13 +23,17 @@ How does the sampling differ when the instrument chooses where to go (a seal) ve
 
 You can also open **`index.html`** locally. It is a single self-contained file with all the data inlined. An internet connection is only needed for the web font.
 
-The page follows one US core Argo float (**5906239**) and one northern elephant seal (**ft32-TSL-727-22**) through 2023. These two were chosen because their paths cross. Their closest pair of profiles was taken **36 km and 1.2 days apart** (2–4 May 2023, off northern California).
+The page follows one US core Argo float (**5906239**) and one northern elephant seal (**ct169-595-21**) through 2022. These two were chosen because their paths cross offshore. Their closest pair of profiles was taken **31 km and 1.0 day apart** (28 Feb – 1 Mar 2022, about 40°N 128°W, off northern California).
+
+The page opens on a short intro page (question, data and method) with a **Start viewing** button that fades into the visualisation. A **How to use this** panel in the top bar explains Movement, Profiles, Cycle, Closest pair, the T–S diagram and the timelines.
+
+![Intro page](docs/images/ui_intro.png)
 
 ### 1 · Movement
 
 ![Movement tab](docs/images/ui_movement.png)
 
-- Play button and month timeline: play through 2023 or drag to any date. The top bar has a speed control (0.5× to 4×).
+- Play button and month timeline: play through 2022 or drag to any date. The top bar has a speed control (0.5× to 4×).
 - Glowing markers show each platform's position. A solid line marks where it has been and a dotted line shows where it goes next.
 - The window icon in the bottom right cycles the views: **Both → Argo → Seal → Side by side**. In the seal view the camera follows the seal.
 - Use the +/− buttons to zoom and drag to pan. The basemap shows bathymetry, rivers and borders.
@@ -47,22 +51,23 @@ The page follows one US core Argo float (**5906239**) and one northern elephant 
 - Play, pause and restart, plus a **cycle scrub bar**, let you step through the profiling at your own pace.
 - The **date timeline** at the bottom picks which profile is shown. White ticks mark Argo profiles and orange ticks mark seal profiles. **Closest pair** jumps to the matched profiles.
 
-## What the comparison shows (2023)
+## What the comparison shows (2022)
 
-| | Argo float 5906239 | Elephant seal ft32-TSL-727-22 |
+| | Argo float 5906239 | Elephant seal ct169-595-21 |
 |---|---|---|
-| Profiles in 2023 | 36 (one every 10 days) | 191 (about 2 per day, Feb–May) |
-| Distance travelled | ≈ 870 km in a year | ≈ 4,600 km in 3 months |
-| Profile depth | 0–2000 dbar | 0–≈1000 dbar (often 300–600) |
-| Levels per profile | ≈ 500 (2 dbar spacing) | 16–38 (compressed for satellite transfer) |
-| Path | passive drift in an eddy field | directed foraging loop to 50°N and back |
+| Profiles in 2022 | 36 (one every 10 days) | 238 (about 3 per day, 22 Feb – 5 May) |
+| Distance travelled | ≈ 1,340 km in a year | ≈ 2,940 km in 10 weeks |
+| Profile depth | 0–2000 dbar | 0–≈1000 dbar (median ≈ 300) |
+| Levels per profile | ≈ 500 (2–4 dbar spacing) | 8–16 (compressed for satellite transfer) |
+| Path | passive drift in eddies off northern California (39–41.5°N) | directed foraging trip from Año Nuevo out to 129°W and up to 44°N |
 
 The float gives deep, high-resolution but sparse profiles that stay in one area. The seal gives shallow, coarse but dense profiles spread over a large area, including the coastal upwelling region and the frontal zones.
 
-**Notes on platform selection.** The pair was chosen with `scripts/find_overlap.py`.
-- The only US-tagged seal that reached the Gulf of Alaska in 2023 (ft32-TSL-727-22) turned back near 50°N.
-- No US core float deployed in 2022 crossed its path. The one overlapping float deployed in 2022 (4903500) is a BGC float.
-- So the comparison uses 5906239, a US core float deployed in 2020 and still active in 2026.
+**Notes on platform selection.** The pair was chosen with `scripts/find_overlap.py` and a wider ranking of every US float against every 2022 seal track (closest profile pair, scored as km + 20 km per day).
+- Of the five US-tagged seals with 2022 profiles, only ct169-593-21 and ct169-595-21 have calibrated (adjusted) temperature *and* salinity in the MEOP-CTD release. ct169-597-21 has no adjusted values and ct169-598-21 has no salinity.
+- Several floats pass closer to ct169-593-21 (for example 5904490, 14 km and 3 hours apart, and 4902314), but their 2022 salinity is flagged bad (QC 4), so they cannot be shown in the salinity section or T–S diagram.
+- BGC floats 4903026 and 5906507 sit off Monterey Bay, where the seals pass when they leave Año Nuevo. That overlap only covers the seals' departure, and the early profiles are shallow test profiles.
+- 5906239 is a US core float (deployed 2020) with good salinity all year. Its drift area off northern California lies inside ct169-595-21's foraging range.
 
 ## Repository layout
 
@@ -73,11 +78,12 @@ analysis/
                                depth and T-S comparison of many floats and seals
 scripts/
   config.py                    shared settings (year, float WMO, seal tag, paths)
-  fetch_argo.py                1. download the Argo GDAC index and the float's 2023 profiles
+  fetch_argo.py                1. download the Argo GDAC index and the float's profiles for the chosen year
   find_overlap.py              2. (optional) rank US floats by overlap with the seal track
   prepare_profiles.py          3. grid the float and seal profiles  -> data/viz_data.json
   make_basemap.py              4. Natural Earth bathymetry/rivers/borders -> data/basemap.json
   build_html.py                5. inline the data into web/template.html -> index.html
+  export_animations.py         6. (optional) render the float-cycle and seal-dive animations as .mov
 web/template.html              page template (HTML/CSS/JS, no build tools)
 data/                          processed data used by the page
 docs/images/                   README figures
@@ -94,7 +100,10 @@ python find_overlap.py        # optional
 python prepare_profiles.py
 python make_basemap.py
 python build_html.py
+python export_animations.py   # optional: exports/float_cycle.mov, exports/seal_dive_cycle.mov
 ```
+
+`export_animations.py` needs `pip install playwright` (it drives the installed Google Chrome) and `ffmpeg`. It renders each motion panel at 1920×1080 on a black background, one full cycle in 18 s plus a 1.5 s hold, as H.264 QuickTime `.mov`. Add `--prores` for Apple ProRes 422 HQ.
 
 Downloads are cached in `raw/`, which is git-ignored. The raw MEOP-CTD data (about 8 GB) is not stored in this repository. Download it from MEOP (see below) and point `MEOP_DIR` at the `USA` folder.
 

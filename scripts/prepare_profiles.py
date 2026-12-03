@@ -64,7 +64,7 @@ def entry(t, lat, lon, P, T, S, match):
                 raw=raw(P, T, S), match=bool(match))
 
 
-out = {"grid": G.tolist()}
+out = {"grid": G.tolist(), "year": YEAR}
 
 # ---- Argo float
 argo = []
@@ -87,7 +87,7 @@ la = np.ma.filled(d["LATITUDE"][:].astype(float), np.nan)
 lo = np.ma.filled(d["LONGITUDE"][:].astype(float), np.nan)
 P = np.ma.filled(d["PRES_ADJUSTED"][:].astype(float), np.nan)
 T, S = qc(d, "TEMP_ADJUSTED", ["1", "8"]), qc(d, "PSAL_ADJUSTED", ["1", "8"])
-idx = np.where((t.year == YEAR) & np.isfinite(la))[0]
+idx = np.where((t.year == YEAR) & np.isfinite(la) & (np.isfinite(T) | np.isfinite(S)).any(1))[0]  # skip profiles with no good data
 idx = idx[np.argsort(t[idx])]
 out["seal"] = dict(id=SEAL_TAG, prof=[dict(i=int(i), **entry(t[i], la[i], lo[i], P[i], T[i], S[i], i == SEAL_MATCH_INDEX)) for i in idx])
 
