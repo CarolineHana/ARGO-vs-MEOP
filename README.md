@@ -25,7 +25,7 @@ You can also open **`index.html`** locally. It is a single self-contained file w
 
 The page follows one US core Argo float (**5906239**) and one northern elephant seal (**ct169-593-21**) through 2022. The seal's foraging trip crosses the float's drift area off northern California. Their closest pair of profiles was taken **75 km and 11 hours apart** (8–9 May 2022, about 39°N 127°W), as the seal swam back towards Año Nuevo. The seal also passed within 12 km of a spot the float had profiled earlier in the year.
 
-The page opens on a short, semi-transparent intro (question, data and method) over the map, with a **Start viewing** button that fades into the visualisation. A **How to use this** panel in the top bar explains Movement, Profiles, Cycle, Closest pair, the T–S diagram and the timelines.
+The page opens on a short, semi-transparent intro (data and method) over the map, with a **Start viewing** button that fades into the visualisation. A **How to use this** panel in the top bar explains Movement, Profiles, Cycle, Closest pair, the T–S diagram and the timelines.
 
 ![Intro page](docs/images/ui_intro.png)
 
