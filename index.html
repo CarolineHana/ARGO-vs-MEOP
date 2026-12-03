@@ -218,7 +218,7 @@ document.querySelectorAll('.aid').forEach(e=>e.textContent=A.id);
 document.querySelectorAll('.sid').forEach(e=>e.textContent=S.id);
 document.getElementById('introPair').textContent=`${Math.round(dPair)} km and ${dDays<1?Math.round(dDays*24)+' hours':dDays.toFixed(1)+' days'} apart`;
 const intro=document.getElementById('intro'), app=document.getElementById('app'), startBtn=document.getElementById('startBtn');
-startBtn.addEventListener('click',()=>{intro.classList.add('out');document.body.classList.remove('intro');app.removeAttribute('aria-hidden');
+startBtn.addEventListener('click',()=>{intro.classList.add('out');if(activeTab==='p1'&&!playing){mapT=W0;drawMap(true);mapBtn.click();}document.body.classList.remove('intro');app.removeAttribute('aria-hidden');
   setTimeout(()=>{intro.style.display='none';document.querySelector('.tab').focus({preventScroll:true});},950);});
 startBtn.focus({preventScroll:true});
 /* help panel */
@@ -264,7 +264,7 @@ const TRK=[
   {name:S_NAME,c:COL.seal,pts:S.prof.map(p=>({lon:p.lon,lat:p.lat,t:td(p.t)}))},
 ];
 const W0=Date.UTC(YR,0,1), W1=Date.UTC(YR,11,31,23);
-let mapT=tS, speed=1, playing=false, rafM=0, lastM=0, zoomLevel=1;
+let mapT=W0, speed=1, playing=false, rafM=0, lastM=0, zoomLevel=1;
 const merc=lat=>Math.log(Math.tan(Math.PI/4+lat*Math.PI/360));
 const VIEWS=['both','argo','seal','split'], VLAB={both:'Both',argo:'Argo',seal:'Seal',split:'Side by side'};
 let view='both', panes=[];

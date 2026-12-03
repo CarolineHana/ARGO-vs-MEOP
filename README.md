@@ -33,7 +33,7 @@ The page opens on a short, semi-transparent intro (data and method) over the map
 
 ![Movement tab](docs/images/ui_movement.png)
 
-- Play button and month timeline: play through 2022 or drag to any date. The top bar has a speed control (0.5× to 4×).
+- The map starts on 1 January and plays automatically after **Start viewing**. Use the play button or the month timeline to pause or jump to any date. The top bar has a speed control (0.5× to 4×).
 - Glowing markers show each platform's position. A solid line marks where it has been and a dotted line shows where it goes next.
 - The window icon in the bottom right cycles the views: **Both → Argo → Seal → Side by side**. In the seal view the camera follows the seal.
 - Use the +/− buttons to zoom and drag to pan. The basemap shows bathymetry, rivers and borders.
