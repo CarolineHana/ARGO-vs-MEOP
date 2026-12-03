@@ -79,9 +79,7 @@ body{background:var(--bg);color:var(--txt);font:13px/1.35 "Roboto Condensed","Ar
 /* notebook scopes (multi-year, e.g. 2004–2015, and one year) */
 .spanel.active{display:flex;flex-direction:column;padding:0 14px 10px;overflow-y:auto}
 .cap{display:flex;align-items:center;gap:8px 14px;min-height:44px;flex-wrap:wrap;flex:none;font-size:13px;color:var(--txt2);padding:6px 0}
-.cap .ctext{flex:1 1 420px;line-height:1.35}
 .cap .cbars{margin-left:0}
-.prelim{color:var(--yel);text-transform:uppercase;letter-spacing:.08em;margin-right:7px;cursor:help;border-bottom:1px dotted var(--yel)}
 .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 6px;vertical-align:-1px}
 .sgrid{flex:1;min-height:280px;display:grid;gap:10px}
 #s1 .sgrid{grid-template-columns:1.25fr 1fr 1fr 1fr}
@@ -92,7 +90,9 @@ body{background:var(--bg);color:var(--txt);font:13px/1.35 "Roboto Condensed","Ar
 .strip td{color:#fff;text-align:right;padding:3px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .strip td:first-child,.strip th:first-child{text-align:left;padding-left:0}
 #s2.active{padding:0;overflow:hidden}
-#s2 .cap{padding:6px 14px}
+.mapbtns{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;align-items:stretch;gap:6px;z-index:2}
+.mapbtns .pill{background:rgba(19,34,42,.78)}
+.mapbtns .pill[aria-pressed="true"]{border-color:var(--yel);color:var(--yel)}
 .mvwrap{flex:1;min-height:0;display:flex}
 .smap{position:relative;flex:1;min-width:0;overflow:hidden}
 #smaps{position:absolute;inset:0;display:grid;grid-template-columns:1fr}
@@ -105,12 +105,12 @@ body{background:var(--bg);color:var(--txt);font:13px/1.35 "Roboto Condensed","Ar
 /* Simulation scope */
 .sim-tag{color:var(--yel);text-transform:uppercase;letter-spacing:.08em;margin-right:7px}
 #m1.active{padding:0;overflow:hidden}
-#m1 .cap{padding:6px 14px}
+#m1 .cap{padding:4px 14px;min-height:36px}
 .quads{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:var(--bar)}
 .quad{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
 .qhead{flex:none;padding:6px 12px 5px;display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:baseline;border-bottom:1px solid var(--line)}
 .qhead h3{margin:0;font-size:12.5px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:7px}
-.qhead .qdesc{grid-column:1/-1;font-size:12px;line-height:1.3;color:var(--txt2)}
+.qhead .qdesc{grid-column:1/-1;font-size:12px;line-height:1.3;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qhead .qread{font-size:12px;color:var(--txt2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .qhead .qread .num{margin:0 2px}
 .qmap{position:relative;flex:1;min-height:0}
@@ -131,7 +131,9 @@ body{background:var(--bg);color:var(--txt);font:13px/1.35 "Roboto Condensed","Ar
 .mnotes{font-size:12.5px;color:var(--txt2);line-height:1.45;padding:8px 0 14px;columns:2 420px;column-gap:28px}
 .mnotes ul{margin:0;padding-left:18px}.mnotes li{margin-bottom:3px;break-inside:avoid}
 .scope .short{display:none}
-body.in-sim .top>.grp .dot,body.in-sim .top>.grp .nm,body.in-sim .top>.grp+.grp{display:none}
+body.in-sim .top>.grp{display:none}
+.qmap .mapbtns{top:10px;right:10px}
+.mpick .mapbtns{position:static;flex-direction:row;margin-left:auto}
 /* intro page */
 #intro{position:fixed;inset:0;z-index:100;background:rgba(19,34,42,.8);display:flex;align-items:center;justify-content:center;overflow:auto;padding:40px 24px;transition:opacity .9s ease}
 #intro.out{opacity:0;pointer-events:none}
@@ -161,8 +163,7 @@ body.in-sim .top>.grp .dot,body.in-sim .top>.grp .nm,body.in-sim .top>.grp+.grp{
 button.info{border:none;padding:0;font-family:inherit}
 button.info:focus-visible,.zoom button:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
 body.has-scopes .top{column-gap:16px}
-@media (max-width:1500px){body.has-scopes .dep{display:none}}
-@media (max-width:1100px){.stats{display:none}.top>.grp{display:none}}
+@media (max-width:1100px){.top>.grp{display:none}}
 @media (max-width:900px){body{overflow:auto}.grid{grid-template-columns:1fr 1fr;grid-auto-rows:260px}.row{flex:none}#p2.active{height:auto;min-height:calc(100vh - var(--topH))}
   .sgrid,#s3 .sgrid{flex:none;grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:300px}
   #s2.active{overflow-y:auto}.mvwrap{flex:none;flex-direction:column}.smap{flex:none;height:calc(100vh - var(--topH) - 70px);min-height:420px}
@@ -174,6 +175,8 @@ body.has-scopes .top{column-gap:16px}
   #m1.active{overflow-y:auto}.quads{flex:none;grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:min(78vh,560px)}
   .mpick{display:flex;gap:6px;flex-wrap:wrap;padding:4px 14px 8px;position:sticky;top:0;z-index:5;background:var(--bg)}
   .qbar{position:sticky;bottom:0;z-index:5;background:var(--bg)}
+  #m1 .cap .cbars{gap:4px 12px}
+  .qhead{grid-template-columns:1fr}.qhead .qread{white-space:normal}
   .cmpgrid{grid-template-columns:1fr;height:auto}.cmpgrid .c0{height:320px}}
 @media (max-width:520px){.scope .long{display:none}.scope .short{display:inline}.scopes{gap:10px}.qbar .pdate{min-width:0;font-size:15px}.qbar .mzoom{display:none}}
 </style>
@@ -195,8 +198,8 @@ body.has-scopes .top{column-gap:16px}
 <div id="app" aria-hidden="true">
 <div class="top">
   <div class="scopes" id="scopes" role="tablist" aria-label="Scope"></div>
-  <div class="grp"><span class="dot" style="background:var(--argo)"></span><span class="nm">Argo float</span><span class="stats"><span id="aId"></span> &nbsp;Profiles <span class="num" id="aN"></span> &nbsp;Distance <span class="num" id="aD"></span> km<span class="dep"> &nbsp;Depth <span class="num">2,000</span> m</span></span></div>
-  <div class="grp"><span class="dot" style="background:var(--seal)"></span><span class="nm">Elephant seal</span><span class="stats"><span id="sId"></span> &nbsp;Profiles <span class="num" id="sN"></span> &nbsp;Distance <span class="num" id="sD"></span> km<span class="dep"> &nbsp;Depth <span class="num" id="sZ"></span> m</span></span></div>
+  <div class="grp"><span class="dot" style="background:var(--argo)"></span><span class="nm">Argo float</span></div>
+  <div class="grp"><span class="dot" style="background:var(--seal)"></span><span class="nm">Elephant seal</span></div>
   <div class="sp"></div>
   <div class="brk"></div>
   <button class="tab" role="tab" aria-selected="false" data-tab="s1" style="display:none" title="Coverage: where each platform sampled, per grid cell">Coverage</button>
@@ -215,7 +218,7 @@ body.has-scopes .top{column-gap:16px}
   <button class="x" id="helpClose" aria-label="Close help">×</button>
   <h2>How to use this</h2>
   <dl>
-    <dt class="sc">Views</dt><dd class="sc"><b class="allyrs"></b> (preliminary): every US Argo float and US-tagged elephant seal in the region. <b>2022</b>: the same for one year in a smaller box. <b>One pair</b>: one float and one seal in 2022, profile by profile.</dd>
+    <dt class="sc">Views</dt><dd class="sc"><b class="allyrs"></b> (preliminary): every US Argo float and US-tagged elephant seal in the region. <b>2022</b>: the same for one year. Both use the same box (36–48°N, 163–123°W). <b>One pair</b>: one float and one seal in 2022, profile by profile.</dd>
     <dt class="simx">Simulation</dt><dd class="simx">What-if, <b>not observations</b>: virtual floats (hollow circles) drift in a current field estimated from real US Argo floats, 2004–2015. <b>Strategies</b> plays four ways of deploying or sampling them side by side on one timeline: Baseline, Seal-guided deployment, Gap filling (a best-case benchmark) and Adaptive sampling. <b>Compare</b> shows coverage over time, metrics over 10 random seeds, and how well the virtual floats match real ones.</dd>
     <dt class="sc">Coverage</dt><dd class="sc"><span class="allyrs"></span> and 2022: profiles per grid cell for each platform, and which platform sampled each cell.</dd>
     <dt>Movement</dt><dd>Map of where the floats (white) and seals (orange) went. Press play or drag the timeline.<span class="sc"> In <span class="allyrs"></span> and 2022, <b>Heat map</b> fills in the cells over time and <b>Speed charts</b> shows how fast each platform moves.</span></dd>
@@ -255,16 +258,16 @@ body.has-scopes .top{column-gap:16px}
   <div class="ptl"><div class="timeline" id="profTL"></div></div>
 </section>
 <section class="panel spanel" id="s1">
-  <div class="cap"><span class="ctext"></span><div class="cbars"></div></div>
+  <div class="cap"><div class="cbars"></div></div>
   <div class="sgrid"><div class="cell c0"></div><div class="cell c1"></div><div class="cell c2"></div><div class="cell c3"></div></div>
   <div class="strip"></div>
 </section>
 <section class="panel spanel" id="s2">
-  <div class="cap"><span class="ctext"></span><div class="cbars"></div></div>
   <div class="mvwrap">
     <div class="smap">
       <div id="smaps"></div>
       <div class="zoom"><button id="szin" aria-label="Zoom in">+</button><button id="szout" aria-label="Zoom out">–</button></div>
+      <div class="mapbtns"><button class="pill" id="sHeat" aria-pressed="false" title="Fill in the grid cells with profiles up to the date shown">Heat map</button><button class="pill" id="sSideBtn" aria-pressed="false" title="Show how fast floats and seals move">Speed charts</button></div>
       <div class="bigdate" id="sDate"></div>
       <button class="bigplay" id="sPlay" aria-label="Play"></button>
       <button class="viewbtn" id="sView" aria-label="Change map view" title="Change view"><svg width="22" height="18" viewBox="0 0 22 18"><rect x="1" y="1" width="20" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="1" y1="5.5" x2="21" y2="5.5" stroke="currentColor" stroke-width="1.6"/><circle cx="4" cy="3.3" r=".9" fill="currentColor"/><circle cx="6.8" cy="3.3" r=".9" fill="currentColor"/></svg></button>
@@ -274,12 +277,12 @@ body.has-scopes .top{column-gap:16px}
   </div>
 </section>
 <section class="panel spanel" id="s3">
-  <div class="cap"><span class="ctext"></span><div class="cbars"></div></div>
   <div class="sgrid"><div class="cell c0"></div><div class="cell c1"></div><div class="cell c2"></div></div>
 </section>
 </div>
 <section class="panel spanel" id="m1">
-  <div class="cap"><span class="ctext"></span><div class="cbars"></div></div>
+  <div class="cap"><div class="cbars"></div></div>
+  <div class="mapbtns" id="mBtns"><button class="pill" id="mInt" aria-pressed="true" title="Seal interest from 2004–2009 seals (shading); 2010–2015 hotspots outlined">Seal interest</button><button class="pill" id="mHeat" aria-pressed="false" title="Fill in the grid cells with virtual-float profiles up to the date shown">Heat map</button></div>
   <div class="mpick" id="mPick" role="tablist" aria-label="Jump to a strategy"></div>
   <div class="quads" id="quads"></div>
   <div class="qbar">
@@ -290,7 +293,7 @@ body.has-scopes .top{column-gap:16px}
   </div>
 </section>
 <section class="panel spanel" id="m2">
-  <div class="cap"><span class="ctext"></span><div class="cbars"></div></div>
+  <div class="cap"><div class="cbars"></div></div>
   <div class="cmpgrid"><div class="cell c0"></div><div class="side2" id="mSide"></div></div>
   <div class="strip" id="mTable"></div>
   <div class="mnotes" id="mNotes"></div>
@@ -324,14 +327,10 @@ const grad=(f,n=12)=>`linear-gradient(90deg,${[...Array(n+1).keys()].map(i=>rgb(
 
 /* ---------- data ---------- */
 const G=DATA.grid, A=DATA.argo, S=DATA.seal, YR=DATA.year, A_NAME=`Argo float ${A.id}`, S_NAME=`Elephant seal ${S.id}`;
-document.getElementById('aId').textContent=A.id; document.getElementById('sId').textContent=S.id;
 const aM=A.prof.find(p=>p.match), sM=S.prof.find(p=>p.match);
 const tA=td(aM.t), tS=td(sM.t);
 const dPair=hav(aM.lat,aM.lon,sM.lat,sM.lon), dDays=Math.abs(tS-tA)/DAY;
 const pathKm=L=>{let s=0;for(let i=1;i<L.length;i++)s+=hav(L[i-1].lat,L[i-1].lon,L[i].lat,L[i].lon);return s;};
-document.getElementById('aN').textContent=A.prof.length; document.getElementById('aD').textContent=Math.round(pathKm(A.prof)).toLocaleString();
-document.getElementById('sN').textContent=S.prof.length; document.getElementById('sD').textContent=Math.round(pathKm(S.prof)).toLocaleString();
-document.getElementById('sZ').textContent=Math.round(Math.max(...S.prof.map(p=>p.maxP||0))).toLocaleString();
 const infoEl=document.getElementById('info');
 // pair text; the scope section below makes infoHTML scope-aware (scope is declared later in the script)
 const pairInfoHTML=()=>`<b>Robotic vs. biological ocean profiling, NE Pacific ${YR}</b><br>Argo float ${A.id} (US core float, Argo GDAC), adjusted values, QC 1–2.<br>Elephant seal ${S.id} (MEOP-CTD, USA), adjusted values, QC 1 or 8.<br>Closest pair: ${Math.round(dPair)} km and ${dDays.toFixed(1)} days apart (${fmtDate(tA)} / ${fmtDate(tS)}).<br><span class="k">Bathymetry, coast, rivers and borders: Natural Earth.</span>`;
@@ -653,19 +652,13 @@ const argoWho=s=>/US \(AOML\)/.test(s.source.argo)?'US Argo floats':'Argo floats
 const niceStep=(span,n)=>{const raw=span/n,p=10**Math.floor(Math.log10(raw));return [1,2,5,10].find(c=>c*p>=raw)*p;};
 const ticks=(a,b,st)=>{const o=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9;v+=st)o.push(+v.toFixed(6));return o;};
 const PCOL={argo:'#ffffff',seal:'#ffb13b'}, PNAME={argo:'Argo',seal:'Seal'};
-const LEG_PLAT='<div class="cb"><span class="sw" style="background:var(--argo)"></span>Argo float<span class="sw" style="background:var(--seal)"></span>Elephant seal</div>';
 
 function decoded(s){ if(s._tr) return s._tr; const t0=dayMs(s.period[0]), out=[];
   ['argo','seal'].forEach(k=>(s.tracks[k]||[]).forEach(tr=>{let d=0,x=0,y=0;
     out.push({k,id:tr.id,pts:tr.d.map((dd,i)=>{d+=dd;x+=tr.x[i];y+=tr.y[i];return {t:t0+d*DAY,lon:x/100,lat:y/100};})});}));
   return s._tr=out; }
 
-/* top-bar stats and scope switch */
-const statEls=[...document.querySelectorAll('.top .stats')], PAIR_STATS=statEls.map(e=>e.innerHTML);
-function setStats(){ if(!SD){statEls.forEach((e,i)=>e.innerHTML=PAIR_STATS[i]);return;}
-  if(SD.scope==='sim'){const p=SD.params;statEls[0].innerHTML=`Simulation &nbsp;<span class="num">${p.floats}</span> virtual floats × 4 strategies &nbsp;Seeds <span class="num">${p.seeds}</span> &nbsp;Battery <span class="num">${p.battery}</span>`;statEls[1].innerHTML='';return;}
-  const st=(k,lab)=>`${lab} <span class="num">${SD.n[k].instruments.toLocaleString()}</span> &nbsp;Profiles <span class="num">${SD.n[k].profiles.toLocaleString()}</span>`;
-  statEls[0].innerHTML=st('argo','Floats'); statEls[1].innerHTML=st('seal','Tags'); }
+/* scope switch */
 const scopeBox=document.getElementById('scopes');
 if(!SCOPES.length) scopeBox.style.display='none';
 [...DS.map(s=>[s.scope,scopeLabel(s)]),['pair','<span class="long">One pair</span><span class="short">Pair</span>'],...(SIM?[['sim','<span class="long">Simulation</span><span class="short">Sim</span>']]:[])].forEach(([k,lab])=>{
@@ -678,16 +671,15 @@ function setScope(k){
   scopeBox.querySelectorAll('.scope').forEach(b=>b.setAttribute('aria-selected',b.dataset.scope===k));
   const grp=k==='pair'?'p':k==='sim'?'m':'s'; document.body.classList.toggle('in-sim',k==='sim');
   document.querySelectorAll('.tab').forEach(t=>t.style.display=t.dataset.tab[0]===grp?'':'none');
-  setStats(); hideTip(); setInfoText();
+  hideTip(); setInfoText();
   document.querySelector(`.tab[data-tab="${k==='pair'?pairTab:k==='sim'?simTab:scopeTab}"]`).click();
 }
 function scopeInfo(){ const s=SD; if(s.scope==='sim') return `<b>Simulation, not observations</b><br>${s.source.notebook}, exported ${s.source.generated}.<br>Virtual floats drift in a current field estimated from ${s.source.argo}; seal hotspots from ${s.source.meop}.<br>Validation: ${s.validation.passed?'passed':'failed'} (${s.validation.mode}).<br><span class="k">Argo float data from the Argo GDAC, doi:10.17882/42182. Seal data collected and made freely available by the International MEOP Consortium and the national programs that contribute to it (meop.net). Bathymetry, coast, rivers and borders: Natural Earth.</span>`;
   return `<b>${scopeLabel(s)}: notebook results</b><br>${s.source.notebook}, exported ${s.source.generated}.<br>Argo: ${s.source.argo}.<br>Seals: ${s.source.meop}.`+
   (s.scope==='all'?`<br><span style="color:var(--yel)">${PRELIM_NOTE}</span>`:'')+
   '<br><span class="k">Argo float data and metadata from the Argo GDAC, doi:10.17882/42182. Seal data collected and made freely available by the International MEOP Consortium and the national programs that contribute to it (meop.net). Bathymetry, coast, rivers and borders: Natural Earth.</span>'; }
-function setCap(p,s,text,legend){ p.querySelector('.ctext').innerHTML=(s.scope==='all'?`<span class="prelim" title="${PRELIM_NOTE}">Preliminary</span>`:'')+text; p.querySelector('.cbars').innerHTML=legend||''; }
 function renderScope(){ if(!SD) return; const p=document.getElementById(activeTab); if(!p) return;
-  if(activeTab!=='s2'){smStop();setStats();}                   // live counts only on the Movement tab
+  if(activeTab!=='s2') smStop();
   if(activeTab!=='m1') simStop();
   p.querySelectorAll('.cell').forEach(c=>{c.innerHTML='';c.style.cssText='';}); hideTip();
   ({s1:renderCoverage,s2:renderMovement,s3:renderProfiles,m1:renderSim,m2:renderCompare})[activeTab](p,SD); }
@@ -766,7 +758,7 @@ function renderCoverage(p,s){
   const sm=s.summary;
   p.querySelector('.strip').innerHTML=`<table><tr><th></th>${sm.rows.map(r=>`<th>${r}</th>`).join('')}</tr>`+
     [['argo','Argo float','var(--argo)'],['seal','Elephant seal','var(--seal)']].map(([k,l,c])=>`<tr><td><span class="dot" style="background:${c}"></span> ${l}</td>${(sm[k]||[]).map(v=>`<td>${fmtN(v)}</td>`).join('')}</tr>`).join('')+'</table>';
-  setCap(p,s,`Profiles per ${G2.dlon}°×${G2.dlat}° grid cell from ${s.n.argo.instruments.toLocaleString()} ${argoWho(s)} and ${s.n.seal.instruments.toLocaleString()} US-tagged northern elephant seals, ${yrs(...s.period)}, ${regTxt(s.region)} (yellow box); data from the Argo GDAC and MEOP-CTD 2024-03-08.`,
+  p.querySelector('.cbars').innerHTML=(
     `<div class="cb">Argo per cell 1<i style="background:${grad(rampA)}"></i>${vmax.toLocaleString()}</div><div class="cb">Seal per cell 1<i style="background:${grad(rampS)}"></i>${vmax.toLocaleString()}</div>`+
     '<div class="cb"><span class="sw" style="background:var(--argo)"></span>Argo only<span class="sw" style="background:var(--seal)"></span>Seal only<span class="sw" style="background:var(--both)"></span>Both</div>');
   fitGrid();
@@ -808,7 +800,7 @@ function hist(cell,o){
 /* animated map: same controls, classes and helpers as the One pair Movement tab (makeTimeline, headAt, setVB,
    attachPane for dragging); the moving dots, fading trails and the heat map are drawn on a canvas layer above the
    SVG basemap (the basemap is opaque, so a canvas under it would be hidden) */
-const SM={scope:null,t:0,playing:false,raf:0,last:0,view:'both',zoom:1,heat:false,side:true,panes:[],tl:null,heads:{argo:[],seal:[]},stat:''};
+const SM={scope:null,t:0,playing:false,raf:0,last:0,view:'both',zoom:1,heat:false,side:false,panes:[],tl:null,heads:{argo:[],seal:[]}};
 const SVIEWS=['both','argo','seal','split'], SVLAB={both:'Both',argo:'Argo',seal:'Seal',split:'Side by side'};
 function smPrep(s){ if(s._mv) return s._mv;
   const th=s.tracks.thin.every_k_days, t0=dayMs(s.period[0]), t1=dayMs(s.period[1])-1, span=(t1-t0)/DAY, plat={}; let vmax=1;
@@ -882,26 +874,22 @@ function smDraw(){
   });
   document.getElementById('sDate').textContent=fmtDate(t);
   if(SM.tl) SM.tl.update(t);
-  const d=Math.floor((t-M.t0)/DAY), so=k=>{const cu=M.plat[k].cum;return d<0||!cu.length?0:cu[Math.min(d,cu.length-1)];};
-  const html=['argo','seal'].map(k=>`${k==='argo'?'Floats':'Tags'} active <span class="num">${SM.heads[k].length.toLocaleString()}</span> &nbsp;Profiles so far <span class="num">${so(k).toLocaleString()}</span>`);
-  if(html.join()!==SM.stat){SM.stat=html.join();statEls[0].innerHTML=html[0];statEls[1].innerHTML=html[1];}
 }
+document.getElementById('sHeat').addEventListener('click',()=>{SM.heat=!SM.heat;document.getElementById('sHeat').setAttribute('aria-pressed',SM.heat);smDraw();});
+document.getElementById('sSideBtn').addEventListener('click',()=>{SM.side=!SM.side;renderScope();});
 function renderMovement(p,s){
   const M=smPrep(s);
   if(SM.scope!==s.scope){smStop();SM.scope=s.scope;SM.t=M.t0;SM.zoom=1;}
-  const th=s.tracks.thin.every_k_days, kt=k=>k===1?'up to one position per day':`one position per ${k} days`, G2=s.grid;
-  setCap(p,s,`Floats and seals moving along their tracks (${th.argo===th.seal?kt(th.argo):`Argo ${kt(th.argo)}, seals ${kt(th.seal)}`}), ${yrs(...s.period)}: each dot is an instrument that reported in the last few days, with a ${Math.round(M.trail/DAY)}-day fading trail; the heat map adds up profiles per ${G2.dlon}°×${G2.dlat}° cell to the date shown; Argo GDAC and MEOP-CTD 2024-03-08.`,
-    LEG_PLAT+`<button class="pill" id="sHeat" aria-pressed="${SM.heat}">Heat map</button><button class="pill" id="sSideBtn" aria-pressed="${SM.side}">Speed charts</button>`);
-  document.getElementById('sHeat').addEventListener('click',()=>{SM.heat=!SM.heat;document.getElementById('sHeat').setAttribute('aria-pressed',SM.heat);smDraw();});
-  document.getElementById('sSideBtn').addEventListener('click',()=>{SM.side=!SM.side;renderScope();});
+  document.getElementById('sHeat').setAttribute('aria-pressed',SM.heat);
+  document.getElementById('sSideBtn').setAttribute('aria-pressed',SM.side);
   document.getElementById('sSide').classList.toggle('off',!SM.side);
   // phones: the map and its controls fill the first screen under the caption; the charts follow on scroll
-  const smap=p.querySelector('.smap'); smap.style.height=innerWidth<=900?Math.max(380,innerHeight-document.querySelector('.top').offsetHeight-p.querySelector('.cap').offsetHeight)+'px':'';
+  const smap=p.querySelector('.smap'); smap.style.height=innerWidth<=900?Math.max(380,innerHeight-document.querySelector('.top').offsetHeight)+'px':'';
   smBuild(s);
   const tk=[]; ['argo','seal'].forEach((k,r)=>{const dl=s.daily?.[k]||[], step=M.span>400?30:1;
     for(let i=0;i<dl.length;i+=step){if(dl.slice(i,i+step).some(v=>v>0))tk.push({t:M.t0+i*DAY,c:PCOL[k],y:40+6*r});}});
   SM.tl=makeTimeline(document.getElementById('sTL'),{t0:M.t0,t1:M.t1,get:()=>SM.t,set:t=>{smStop();SM.t=t;smDraw();},ticks:tk});
-  SM.tl.build(); SM.stat=''; smDraw();
+  SM.tl.build(); smDraw();
   if(!SM.side) return;
   const sp=s.speed, med=sp.median;
   hist(p.querySelector('.c1'),{edges:sp.log10_edges,a:sp.argo,s:sp.seal,title:'Speed',xlab:'km/day (log scale)',
@@ -919,7 +907,6 @@ function renderProfiles(p,s){
   const ok=(k,v,i)=>P[k]['n_'+v][i]>=5&&P[k][v+'_mean'][i]!=null;
   let zmax=0; ks.forEach(k=>D.forEach((z,i)=>{if(ok(k,'T',i)||ok(k,'S',i)) zmax=Math.max(zmax,z);}));
   zmax=Math.max(100,Math.ceil(zmax/100)*100); const yt=ticks(0,zmax,niceStep(zmax,4));
-  setCap(p,s,`Mean temperature and salinity (±1 SD band) and the number of profiles reaching each depth: ${(P.argo?.n_profiles||0).toLocaleString()} Argo and ${(P.seal?.n_profiles||0).toLocaleString()} seal profiles in ${regTxt(s.data_box)}, ${yrs(...s.data_period)}; Argo GDAC (QC 1–2) and MEOP-CTD 2024-03-08 (QC 1 or 8); depths with fewer than 5 profiles are not drawn.`,LEG_PLAT);
   const near=(f,y)=>{const z=(y-f.m.t)/f.phh*zmax;let bi=0;D.forEach((d,i)=>{if(Math.abs(d-z)<Math.abs(D[bi]-z))bi=i;});return bi;};
   const prof=(cell,v,title,unit,nd)=>{ if(!cell.clientWidth) return;
     let lo=Infinity,hi=-Infinity; ks.forEach(k=>D.forEach((_,i)=>{if(!ok(k,v,i))return;const mu=P[k][v+'_mean'][i],sd=P[k][v+'_sd'][i]||0;lo=Math.min(lo,mu-sd);hi=Math.max(hi,mu+sd);}));
@@ -956,10 +943,10 @@ function renderProfiles(p,s){
 /* ================= SIMULATION SCOPE (data/summary_sim.json): what-if strategies for virtual floats ================= */
 const SCOL={baseline:'#ffffff',seal:'#ffb13b',gap:'#66c6e8',adaptive:'#f3e25b'}, QORDER=['baseline','seal','gap','adaptive'];
 const SDESC={
-  baseline:'Floats are released where and when real US Argo floats were released, then drift with the currents. This reproduces today’s network.',
-  seal:'Each float is released upstream of a seal hotspot (from 2004–2009 seals), so the average current carries it into the area within 2–6 months.',
-  gap:'Best-case benchmark, not a realistic plan: release points are picked to reach the cells real floats and seals missed each year, which a planner could not know in advance.',
-  adaptive:'Same releases as Baseline. Inside a seal hotspot a float profiles every 2 days, elsewhere every 15 days, with the same battery.'};
+  baseline:'Released where real US floats were: today’s network.',
+  seal:'Released upstream of 2004–2009 seal hotspots.',
+  gap:'Released to reach each year’s missed cells (uses hindsight).',
+  adaptive:'Baseline releases; profiles every 2 days in hotspots, 15 elsewhere.'};
 const MV={scope:null,t:0,playing:false,raf:0,last:0,zoom:1,pan:[0,0],interest:true,heat:false,panes:[],tl:null,prep:null,li:-1};
 const HOLLOW='<span style="display:inline-block;width:10px;height:10px;border:1.6px solid #fff;border-radius:50%;margin:0 4px 0 6px;vertical-align:-1px"></span>';
 function simPrep(s){ if(MV.prep) return MV.prep;
@@ -1016,12 +1003,12 @@ function simDraw(){
 function renderSim(p,s){
   const M=simPrep(s);
   if(MV.scope!==s.scope){simStop();MV.scope=s.scope;MV.t=M.t0;MV.zoom=1;MV.pan[0]=MV.pan[1]=0;}
-  const pr=s.params, shown=pr.shown_floats<pr.floats?` (${pr.shown_floats} of ${pr.floats} floats drawn; readouts use all)`:'';
-  setCap(p,s,`<span class="sim-tag">Simulation:</span>not observations: ${pr.floats} virtual floats per strategy (one of ${pr.seeds} random seeds shown${shown}) drift through ${yrs(...s.period)} in a current field estimated from real US Argo floats; readouts give the share of ocean cells sampled in the last ${pr.cover_window} days, profiles in 2010–2015 seal hotspots, and profiles used.`,
-    `<div class="cb">${HOLLOW}virtual float</div><button class="pill" id="mInt" aria-pressed="${MV.interest}" title="Seal interest from 2004–2009 seals (shading); 2010–2015 hotspots outlined">Seal interest</button><button class="pill" id="mHeat" aria-pressed="${MV.heat}">Heat map</button>`);
-  document.getElementById('mInt').addEventListener('click',e=>{MV.interest=!MV.interest;e.currentTarget.setAttribute('aria-pressed',MV.interest);simDraw();});
-  document.getElementById('mHeat').addEventListener('click',e=>{MV.heat=!MV.heat;e.currentTarget.setAttribute('aria-pressed',MV.heat);simDraw();});
-  const host=document.getElementById('quads'), pick=document.getElementById('mPick'); host.innerHTML=''; pick.innerHTML='';
+  const pr=s.params, shown=pr.shown_floats<pr.floats?` · ${pr.shown_floats} drawn, readouts use all`:'';
+  p.querySelector('.cbars').innerHTML=`<div class="cb"><span class="sim-tag">Simulation</span>${HOLLOW}virtual float</div>`+
+    `<div class="cb"><span class="sw" style="background:rgba(255,177,59,.45)"></span>seal interest 2004–2009<span class="sw" style="border:1px dashed #fff;background:none"></span>hotspot 2010–2015</div>`+
+    `<div class="cb">${pr.floats} floats per strategy · seed 1 of ${pr.seeds}${shown}</div>`;
+  ['mInt','mHeat'].forEach(id=>document.getElementById(id).setAttribute('aria-pressed',id==='mInt'?MV.interest:MV.heat));
+  const host=document.getElementById('quads'), pick=document.getElementById('mPick'); p.appendChild(document.getElementById('mBtns')); host.innerHTML=''; pick.innerHTML='';
   MV.panes=QORDER.map(k=>{ const e=M.by[k], q=document.createElement('div'); q.className='quad'; q.id='q-'+k;
     q.innerHTML=`<div class="qhead"><h3><span class="sw" style="background:${SCOL[k]};margin:0"></span>${e.name}${k==='gap'?' <span style="color:var(--txt2);text-transform:none;letter-spacing:0">· best-case benchmark</span>':''}</h3><span class="qread"></span><div class="qdesc">${SDESC[k]}</div></div><div class="qmap"></div>`;
     host.appendChild(q);
@@ -1035,14 +1022,20 @@ function renderSim(p,s){
       P.heads.forEach(a=>{const d=Math.hypot(a[0]-x,a[1]-y);if(d<bd){bd=d;h=a;}});
       if(!h) return hideTip(); showTip(`<b>Simulation · ${e.name}</b><br>virtual float ${h[2].id}<br>${fmtDate(MV.t)}<br><span class="k">${ll(h[3].lat,h[3].lon)}</span>`,ev);});
     return P; });
+  (innerWidth<=900?pick:document.querySelector('#q-seal .qmap')).appendChild(document.getElementById('mBtns'));
+  // phones: stacked quadrants sized to the box shape, so the map is not mostly empty land and ocean outside it
+  host.style.gridAutoRows=''; if(innerWidth<=900){ const b=s.region, W=host.clientWidth, hh=host.querySelector('.qhead').offsetHeight;
+    const r=(merc(b.lat_max)-merc(b.lat_min))/((b.lon_max-b.lon_min)*Math.PI/180);
+    host.style.gridAutoRows=Math.round(hh+Math.min(innerHeight*.7,Math.max(200,(W-20)*r+60)))+'px'; }
   MV.panes.forEach(P=>simPane(P,s));
   MV.tl=makeTimeline(document.getElementById('mTL'),{t0:M.t0,t1:M.t1,get:()=>MV.t,set:t=>{simStop();MV.t=t;simDraw();}});
   MV.tl.build(); MV.li=-1; simDraw();
 }
 function renderCompare(p,s){
   const M=simPrep(s), V=s.validation, I=s.interest, pr=s.params, main=s.strategies.filter(e=>!e.variant_of), vars=s.strategies.filter(e=>e.variant_of);
-  setCap(p,s,`<span class="sim-tag">Simulation:</span>not observations: share of ocean cells (${s.grid.dlon}°×${s.grid.dlat}°) with a virtual-float profile in the last ${pr.cover_window} days, mean of ${pr.seeds} random seeds with the min–max band; dashed lines use a rolling 2-year seal map; the table gives every metric as mean (min–max).`,
-    main.map(e=>`<div class="cb"><span class="sw" style="background:${SCOL[e.key]}"></span>${e.name}</div>`).join(''));
+  p.querySelector('.cbars').innerHTML=`<div class="cb"><span class="sim-tag">Simulation</span>${pr.seeds} seeds, mean and min–max band</div>`+
+    main.map(e=>`<div class="cb"><span class="sw" style="background:${SCOL[e.key]}"></span>${e.name}</div>`).join('')+
+    '<div class="cb"><i style="width:22px;height:0;border-top:1.6px dashed #fff;border-radius:0"></i>rolling 2-year seal map</div>';
   const cell=p.querySelector('.c0');
   if(cell.clientWidth){
     const n=main[0].curve.mean.length, T=i=>M.t0+i*M.step, ymax=Math.max(...s.strategies.flatMap(e=>e.curve.hi.filter(v=>v!=null)))*1.08;
@@ -1070,8 +1063,12 @@ function renderCompare(p,s){
   const fm=a=>`${fmtN(a[0])} <span style="color:var(--txt2)">(${fmtN(a[1])}–${fmtN(a[2])})</span>`;
   document.getElementById('mTable').innerHTML=`<table><tr><th>Simulation, ${pr.seeds} seeds: mean (min–max)</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>`+
     s.strategies.map(e=>`<tr><td><span class="sw" style="background:${SCOL[e.variant_of||e.key]};margin-left:0"></span>${e.name}${e.key==='gap'?' (best case)':''}</td>${cols.map(c=>`<td>${fm(e.metrics[c[0]])}</td>`).join('')}</tr>`).join('')+'</table>';
-  document.getElementById('mNotes').innerHTML=`<h4>Assumptions</h4><ul>${s.assumptions.map(a=>`<li>${a}</li>`).join('')}</ul>`;
+  const cap6=Math.round((Date.UTC(2016,0,1)-Date.UTC(2010,0,1))/DAY);
+  document.getElementById('mNotes').innerHTML=`<h4>Assumptions</h4><ul>${s.assumptions.map(a=>`<li>${a}</li>`).join('')}`+
+    `<li>Hotspot revisit is the median over 2010–2015 hotspot cells of 6 years divided by the profiles there; ${cap6.toLocaleString()} days means more than half of the hotspot cells got no profile.</li></ul>`;
 }
+document.getElementById('mInt').addEventListener('click',e=>{MV.interest=!MV.interest;e.currentTarget.setAttribute('aria-pressed',MV.interest);simDraw();});
+document.getElementById('mHeat').addEventListener('click',e=>{MV.heat=!MV.heat;e.currentTarget.setAttribute('aria-pressed',MV.heat);simDraw();});
 (()=>{ const b=document.getElementById('mPlay'); b.innerHTML=PLAY_SM;
   b.addEventListener('click',()=>{ if(MV.playing) return simStop(); const M=MV.prep; if(!M) return; if(MV.t>=M.t1) MV.t=M.t0;
     MV.playing=true; MV.last=0; b.innerHTML=PAUSE_SM; b.setAttribute('aria-label','Pause'); MV.raf=requestAnimationFrame(simStep); });

@@ -51,6 +51,24 @@ The page opens on a short, semi-transparent intro (data and method) over the map
 - Play, pause and restart, plus a **cycle scrub bar**, let you step through the profiling at your own pace.
 - The **date timeline** at the bottom picks which profile is shown. White ticks mark Argo profiles and orange ticks mark seal profiles. **Closest pair** jumps to the matched profiles.
 
+### Notebook views: 2004–2015, 2022 and Simulation
+
+The scope switch at the top left adds three views built from the notebooks. They use one box, **36–48°N, 163–123°W**, with **1°×1°** grid cells, and only US Argo floats and US-tagged northern elephant seals.
+
+- **2004–2015** (*preliminary*): every float and seal in the box over 12 years. **Coverage** shows profiles per grid cell and which platform sampled each cell. **Movement** is an animated map with a heat map and speed charts. **Profiles** shows mean temperature and salinity with depth.
+- **2022**: the same three tabs for one year.
+- **Simulation**: *a simulation, not observations.* Virtual floats drift in a current field estimated from real US Argo floats, 2004–2015. Each float profiles every 10 days until its battery runs out, it hits land or it leaves the box. Four strategies use the same number of floats and the same total profile budget, and each is shown in its own quadrant on one shared timeline:
+  - **Baseline**: floats are released where and when real US floats were released.
+  - **Seal-guided deployment**: floats are released upstream of seal hotspots, so the mean current carries them in.
+  - **Gap filling**: floats are released to reach the cells real floats and seals missed each year. This is a **best-case benchmark**, because it uses gaps a planner could not know in advance.
+  - **Adaptive sampling**: Baseline releases, but floats profile every 2 days inside seal hotspots and every 15 days elsewhere.
+
+  The **Compare** tab shows coverage over time with the spread over 10 random seeds, a metrics table, the validation of virtual against real floats, and the list of assumptions. The main assumptions are:
+  - The current field is constant in time, with eddies represented as random motion.
+  - Releases are allowed anywhere in the box, whereas real deployments are limited to where ships go.
+  - Seal hotspots come from 2004–2009 seals and are scored against 2010–2015 seals, which are mostly from 2014–2015. A rolling variant of Seal-guided deployment and Adaptive sampling uses the previous 2 years of seals instead. Hotspots shift between years, so the two maps overlap little.
+  - If the validation fails, the notebook stops before running any strategy.
+
 ## What the comparison shows (2022)
 
 | | Argo float 5906239 | Elephant seal ct169-593-21 |
@@ -74,15 +92,19 @@ The float gives deep, high-resolution but sparse profiles that stay in one area.
 ```
 index.html                     interactive visualisation (built)
 analysis/
-  argo_vs_meop_sampling.py     exploratory notebook (Colab export): movement, coverage,
-                               depth and T-S comparison of many floats and seals
+  argo_vs_meop_sampling.ipynb  2004–2015 notebook: movement, coverage, depth and T-S comparison of
+                               many floats and seals -> data/summary_all.json
+  Argo_vs_MEOP_2022.ipynb      the same for 2022 -> data/summary_2022.json
+  hybrid_navigation_sim.ipynb  Simulation: virtual floats and four strategies -> data/summary_sim.json
+                               (reuses the loading cells of argo_vs_meop_sampling.ipynb)
+  argo_vs_meop_sampling.py     older Colab export of the 2004–2015 notebook
 scripts/
   config.py                    shared settings (year, float WMO, seal tag, paths)
   fetch_argo.py                1. download the Argo GDAC index and the float's profiles for the chosen year
   find_overlap.py              2. (optional) rank US floats by overlap with the seal track
   prepare_profiles.py          3. grid the float and seal profiles  -> data/viz_data.json
   make_basemap.py              4. Natural Earth bathymetry/rivers/borders -> data/basemap.json
-  build_html.py                5. inline the data into web/template.html -> index.html
+  build_html.py                5. inline the data and every data/summary_*.json into web/template.html -> index.html
   export_animations.py         6. (optional) render the float-cycle and seal-dive animations as .mov
 web/template.html              page template (HTML/CSS/JS, no build tools)
 data/                          processed data used by the page
@@ -107,7 +129,28 @@ python export_animations.py   # optional: exports/float_cycle.mov, exports/seal_
 
 Downloads are cached in `raw/`, which is git-ignored. The raw MEOP-CTD data (about 8 GB) is not stored in this repository. Download it from MEOP (see below) and point `MEOP_DIR` at the `USA` folder.
 
-The exploratory notebook `analysis/argo_vs_meop_sampling.py` was written for Google Colab. It uses `argopy` and `cartopy`, and expects the MEOP-CTD release on Google Drive.
+### Regenerate the notebook summaries
+
+The notebook views are built from `data/summary_all.json`, `data/summary_2022.json` and `data/summary_sim.json`. Each notebook writes its summary in its last cell. `build_html.py` picks up every `data/summary_*.json`, and a view is hidden when its file is missing.
+
+```bash
+export MEOP_DIR=/path/to/MEOP-CTD/USA        # as above
+export GDAC_CACHE=~/.cache/argo_gdac         # optional: where Argo GDAC downloads are cached
+export EXPORT_DIR=$PWD/data                  # optional: where the summaries are written (default ../data)
+cd analysis
+jupyter nbconvert --to notebook --execute --inplace argo_vs_meop_sampling.ipynb   # summary_all.json
+jupyter nbconvert --to notebook --execute --inplace Argo_vs_MEOP_2022.ipynb       # summary_2022.json
+jupyter nbconvert --to notebook --execute --inplace hybrid_navigation_sim.ipynb   # summary_sim.json; stops if validation fails
+cd ../scripts && python build_html.py
+```
+
+The notebooks also run in Google Colab, where they read MEOP-CTD from Google Drive. If argopy cannot reach the Argo index, they read the GDAC index files directly. `hybrid_navigation_sim.ipynb` runs the loading cells of `argo_vs_meop_sampling.ipynb`, so keep the two notebooks in the same folder. Editing the box or the grid in `argo_vs_meop_sampling.ipynb` changes both views.
+
+### Which numbers are preliminary
+
+- **2004–2015**: preliminary, and labelled so on the page. The numbers will change once audit items M1, M2, M4, M5 and M7 are fixed: MEOP pressure QC, adjusted-only values, duplicate Argo index positions, the straightness index, and grid-size effects.
+- **Simulation**: the metrics come from a model, not from observations. They depend on the assumptions above and on the 2004–2015 positions they are estimated from, so they carry the same preliminary status. Treat the differences between strategies as indications and read them together with the seed ranges on the Compare tab.
+- **2022** and **One pair**: not marked preliminary.
 
 ## Data and credits
 
