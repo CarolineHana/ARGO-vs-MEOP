@@ -14,15 +14,15 @@ RAW = os.path.join(ROOT, "raw")          # downloads (git-ignored)
 DATA = os.path.join(ROOT, "data")        # processed data used by the web page
 MEOP_DIR = os.environ.get("MEOP_DIR", os.path.join(RAW, "MEOP_USA"))  # unzipped MEOP-CTD USA folder
 
-YEAR = 2023
+YEAR = 2022
 GDAC = "https://data-argo.ifremer.fr"
 
 # Platforms compared (chosen with find_overlap.py)
 ARGO_WMO = "5906239"            # US core Argo float (AOML), APEX, deployed 2020-02-29
 ARGO_DAC = "aoml"
-ARGO_MATCH_CYCLE = 117          # 2023-05-02 profile closest to the seal
-SEAL_TAG = "ft32-TSL-727-22"    # northern elephant seal, CTD-SRDL, MEOP-CTD USA
-SEAL_MATCH_INDEX = 169          # 2023-05-04 profile (36 km / 1.2 days from the float profile)
+ARGO_MATCH_CYCLE = 81           # 2022-05-09 profile closest to the seal
+SEAL_TAG = "ct169-593-21"       # northern elephant seal, CTD-SRDL, MEOP-CTD USA (Feb-May 2022 trip)
+SEAL_MATCH_INDEX = 290          # 2022-05-08 profile (75 km / 11 hours from the float profile)
 
 
 def download(url, path):

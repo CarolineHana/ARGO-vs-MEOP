@@ -5,8 +5,10 @@ netCDF4==1.7.2   # newest netCDF4 has no prebuilt wheel for some Macs; 1.7.2 ins
 shapely          # make_basemap.py only
 certifi          # HTTPS certificates for downloads
 
-# exploratory notebook (analysis/argo_vs_meop_sampling.ipynb)
+# exploratory notebooks (analysis/*.ipynb)
 xarray
 matplotlib
-argopy==1.5.0    # version the notebook's Argo download was tested with
+argopy==1.5.0    # version the notebooks' Argo download was tested with
 cartopy
+
+# export_animations.py additionally uses playwright (+ ffmpeg on the PATH)

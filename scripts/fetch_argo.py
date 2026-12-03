@@ -1,4 +1,4 @@
-"""Step 1 - download the Argo GDAC profile index and the chosen float's metadata and 2023 profiles."""
+"""Step 1 - download the Argo GDAC profile index and the chosen float's metadata and profiles for YEAR."""
 import gzip
 import os
 

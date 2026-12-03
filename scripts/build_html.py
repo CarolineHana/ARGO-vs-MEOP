@@ -1,7 +1,7 @@
 """Step 5 - inline the processed data into web/template.html -> index.html (a single self-contained page).
 
 Notebook summaries (data/summary_all.json, data/summary_<year>.json, written by the export cell at the end
-of each notebook in analysis/) are inlined when present and add the "All years" / year scopes to the page.
+of each notebook in analysis/) are inlined when present and add the multi-year (2004–2015) and year scopes to the page.
 Without them the page builds as before, with only the "One pair" scope.
 """
 import glob

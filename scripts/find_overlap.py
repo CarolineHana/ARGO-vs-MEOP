@@ -1,4 +1,4 @@
-"""Step 2 (optional) - find US core Argo floats whose 2023 path overlaps the seal's track.
+"""Step 2 (optional) - find US core Argo floats whose path in YEAR overlaps the seal's track.
 
 Ranks US (AOML) floats by closest approach to the seal, then by the closest profile pair within
 150 km and 5 days, and reports each float's launch date and sensors (core = PRES/TEMP/PSAL only).
