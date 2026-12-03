@@ -9,23 +9,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bar:#13222a;--bg:#1a2c36;--txt:#e3eef2;--txt2:#a6bec9;--muted:#7895a2;--yel:#f3e25b;--line:rgba(255,255,255,.13);
-  --land:#203845;--argo:#ffffff;--seal:#ffb13b}
+  --land:#203845;--argo:#ffffff;--seal:#ffb13b;--both:#66c6e8;--topH:30px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--txt);font:13px/1.35 "Roboto Condensed","Arial Narrow",Arial,sans-serif;overflow:hidden}
 /* top bar */
-.top{height:30px;background:var(--bar);display:flex;align-items:center;gap:22px;padding:0 0 0 12px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.top{height:var(--topH);background:var(--bar);display:flex;align-items:center;gap:22px;padding:0 0 0 12px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
 .grp{display:flex;align-items:center;gap:9px;color:var(--txt2)}
 .grp .nm{color:var(--txt)}
 .num{color:var(--yel);letter-spacing:.02em}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
 .sp{flex:1}
-.tab,.opt{appearance:none;background:none;border:none;border-bottom:2px solid transparent;color:var(--txt2);font:inherit;letter-spacing:inherit;text-transform:uppercase;cursor:pointer;height:30px;padding:0 3px}
-.tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--yel)}
-.opt:hover,.tab:hover{color:#fff}
+.tab,.opt,.scope{appearance:none;background:none;border:none;border-bottom:2px solid transparent;color:var(--txt2);font:inherit;letter-spacing:inherit;text-transform:uppercase;cursor:pointer;height:30px;padding:0 3px}
+.tab[aria-selected="true"],.scope[aria-selected="true"]{color:#fff;border-bottom-color:var(--yel)}
+.opt:hover,.tab:hover,.scope:hover{color:#fff}
+.scopes{display:flex;align-items:center;gap:14px;height:30px;padding-right:18px;border-right:1px solid var(--line)}
+.brk{display:none}
 .opt .num{margin-left:4px}
 .info{width:30px;height:30px;background:#fff;color:var(--bar);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:help;text-transform:none;letter-spacing:0}
-.panel{display:none;position:relative;height:calc(100vh - 30px)}
+.panel{display:none;position:relative;height:calc(100vh - var(--topH))}
 .panel.active{display:block}
 /* map */
 #maps{position:absolute;inset:0;display:grid;grid-template-columns:1fr}
@@ -71,15 +73,52 @@ body{background:var(--bg);color:var(--txt);font:13px/1.35 "Roboto Condensed","Ar
 .ptl .timeline{background:none}
 .tip{position:fixed;pointer-events:none;background:#0f1d24;color:var(--txt);border:1px solid rgba(255,255,255,.18);padding:6px 9px;font-size:12px;display:none;z-index:60;max-width:320px}
 .tip .k{color:var(--txt2)}
+/* notebook scopes (All years / year) */
+.spanel.active{display:flex;flex-direction:column;padding:0 14px 10px;overflow-y:auto}
+.cap{display:flex;align-items:center;gap:8px 14px;min-height:44px;flex-wrap:wrap;flex:none;font-size:13px;color:var(--txt2);padding:6px 0}
+.cap .ctext{flex:1 1 420px;line-height:1.35}
+.cap .cbars{margin-left:0}
+.prelim{color:var(--yel);text-transform:uppercase;letter-spacing:.08em;margin-right:7px;cursor:help;border-bottom:1px dotted var(--yel)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 6px;vertical-align:-1px}
+.sgrid{flex:1;min-height:280px;display:grid;gap:10px}
+#s1 .sgrid{grid-template-columns:1.25fr 1fr 1fr 1fr}
+#s3 .sgrid{grid-template-columns:1fr 1fr .6fr}
+.strip{flex:none;overflow-x:auto;border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
+.strip table{border-collapse:collapse;font-size:12px}
+.strip th{color:var(--txt2);font-weight:400;text-align:right;padding:2px 10px;vertical-align:bottom;max-width:130px;line-height:1.2}
+.strip td{color:#fff;text-align:right;padding:3px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.strip td:first-child,.strip th:first-child{text-align:left;padding-left:0}
+#s2.active{padding:0;overflow:hidden}
+#s2 .cap{padding:6px 14px}
+.mvwrap{flex:1;min-height:0;display:flex}
+.smap{position:relative;flex:1;min-width:0;overflow:hidden}
+#smaps{position:absolute;inset:0;display:grid;grid-template-columns:1fr}
+#smaps.split{grid-template-columns:1fr 1fr}
+.pane canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.side{width:380px;flex:none;display:flex;flex-direction:column;gap:6px;padding:0 14px 8px 12px;border-left:1px solid var(--line)}
+.side .cell{flex:1;min-height:0}
+.side.off{display:none}
+.pill[aria-pressed="true"]{border-color:var(--yel);color:var(--yel)}
 @media (max-width:1100px){.stats{display:none}}
-@media (max-width:900px){body{overflow:auto}.grid{grid-template-columns:1fr 1fr;grid-auto-rows:260px}.row{flex:none}#p2.active{height:auto;min-height:calc(100vh - 30px)}}
+@media (max-width:900px){body{overflow:auto}.grid{grid-template-columns:1fr 1fr;grid-auto-rows:260px}.row{flex:none}#p2.active{height:auto;min-height:calc(100vh - var(--topH))}
+  .sgrid,#s3 .sgrid{flex:none;grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:300px}
+  #s2.active{overflow-y:auto}.mvwrap{flex:none;flex-direction:column}.smap{flex:none;height:calc(100vh - var(--topH) - 70px);min-height:420px}
+  .side{width:auto;border-left:none;padding:6px 14px 10px}.side .cell{flex:none;height:240px}}
+@media (max-width:700px){:root{--topH:60px}
+  .top{flex-wrap:wrap;gap:0 14px;padding-left:10px}.grp,.sp{display:none}
+  .scopes{order:1;flex:1;border-right:none}.top .info{order:2;margin-left:auto}.brk{display:block;order:3;flex-basis:100%;height:0}.tab{order:4}.opt{order:5}}
 </style>
 </head>
 <body>
 <div class="top">
+  <div class="scopes" id="scopes" role="tablist" aria-label="Scope"></div>
   <div class="grp"><span class="dot" style="background:var(--argo)"></span><span class="nm">Argo float</span><span class="stats">5906239 &nbsp;Profiles <span class="num" id="aN"></span> &nbsp;Distance <span class="num" id="aD"></span> km &nbsp;Depth <span class="num">2,000</span> m</span></div>
   <div class="grp"><span class="dot" style="background:var(--seal)"></span><span class="nm">Elephant seal</span><span class="stats">ft32-TSL-727-22 &nbsp;Profiles <span class="num" id="sN"></span> &nbsp;Distance <span class="num" id="sD"></span> km &nbsp;Depth <span class="num" id="sZ"></span> m</span></div>
   <div class="sp"></div>
+  <div class="brk"></div>
+  <button class="tab" role="tab" aria-selected="false" data-tab="s1" style="display:none">Coverage</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="s2" style="display:none">Movement</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="s3" style="display:none">Profiles</button>
   <button class="tab" role="tab" aria-selected="true" data-tab="p1">Movement</button>
   <button class="tab" role="tab" aria-selected="false" data-tab="p2">Profiles</button>
   <button class="opt" id="speed">Speed<span class="num">1×</span></button>
@@ -111,6 +150,29 @@ body{background:var(--bg);color:var(--txt);font:13px/1.35 "Roboto Condensed","Ar
   <div class="row" id="rowArgo"></div>
   <div class="row" id="rowSeal"></div>
   <div class="ptl"><div class="timeline" id="profTL"></div></div>
+</section>
+<section class="panel spanel" id="s1">
+  <div class="cap"><span class="ctext"></span><div class="cbars"></div></div>
+  <div class="sgrid"><div class="cell c0"></div><div class="cell c1"></div><div class="cell c2"></div><div class="cell c3"></div></div>
+  <div class="strip"></div>
+</section>
+<section class="panel spanel" id="s2">
+  <div class="cap"><span class="ctext"></span><div class="cbars"></div></div>
+  <div class="mvwrap">
+    <div class="smap">
+      <div id="smaps"></div>
+      <div class="zoom"><button id="szin" aria-label="Zoom in">+</button><button id="szout" aria-label="Zoom out">–</button></div>
+      <div class="bigdate" id="sDate"></div>
+      <button class="bigplay" id="sPlay" aria-label="Play"></button>
+      <button class="viewbtn" id="sView" aria-label="Change map view" title="Change view"><svg width="22" height="18" viewBox="0 0 22 18"><rect x="1" y="1" width="20" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="1" y1="5.5" x2="21" y2="5.5" stroke="currentColor" stroke-width="1.6"/><circle cx="4" cy="3.3" r=".9" fill="currentColor"/><circle cx="6.8" cy="3.3" r=".9" fill="currentColor"/></svg></button>
+      <div class="timeline" id="sTL"></div>
+    </div>
+    <aside class="side" id="sSide"><div class="cell c1"></div><div class="cell c2"></div><div class="cell c3"></div></aside>
+  </div>
+</section>
+<section class="panel spanel" id="s3">
+  <div class="cap"><span class="ctext"></span><div class="cbars"></div></div>
+  <div class="sgrid"><div class="cell c0"></div><div class="cell c1"></div><div class="cell c2"></div></div>
 </section>
 <div class="tip" id="tip"></div>
 
@@ -149,14 +211,14 @@ document.getElementById('aN').textContent=A.prof.length; document.getElementById
 document.getElementById('sN').textContent=S.prof.length; document.getElementById('sD').textContent=Math.round(pathKm(S.prof)).toLocaleString();
 document.getElementById('sZ').textContent=Math.round(Math.max(...S.prof.map(p=>p.maxP||0))).toLocaleString();
 const infoEl=document.getElementById('info');
-infoEl.addEventListener('mousemove',ev=>showTip(`<b>Robotic vs. biological ocean profiling, NE Pacific 2023</b><br>Argo float 5906239 (US core float, Argo GDAC), adjusted values, QC 1–2.<br>Elephant seal ft32-TSL-727-22 (MEOP-CTD, USA), adjusted values, QC 1 or 8.<br>Closest pair: ${Math.round(dPair)} km and ${dDays.toFixed(1)} days apart (${fmtDate(tA)} / ${fmtDate(tS)}).<br><span class="k">Bathymetry, coast, rivers and borders: Natural Earth.</span>`,ev));
+infoEl.addEventListener('mousemove',ev=>scope!=='pair'?showTip(scopeInfo(),ev):showTip(`<b>Robotic vs. biological ocean profiling, NE Pacific 2023</b><br>Argo float 5906239 (US core float, Argo GDAC), adjusted values, QC 1–2.<br>Elephant seal ft32-TSL-727-22 (MEOP-CTD, USA), adjusted values, QC 1 or 8.<br>Closest pair: ${Math.round(dPair)} km and ${dDays.toFixed(1)} days apart (${fmtDate(tA)} / ${fmtDate(tS)}).<br><span class="k">Bathymetry, coast, rivers and borders: Natural Earth.</span>`,ev));
 infoEl.addEventListener('mouseleave',hideTip);
 
 let activeTab='p1';
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));
-  activeTab=b.dataset.tab; document.getElementById('speed').style.display=activeTab==='p1'?'':'none'; hideTip(); layout();
+  activeTab=b.dataset.tab; document.getElementById('speed').style.display=activeTab==='p1'||activeTab==='s2'?'':'none'; hideTip(); layout();
 }));
 
 /* ---------- shipmap-style timeline ---------- */
@@ -166,9 +228,15 @@ function makeTimeline(cont,o){
   function build(){
     cont.innerHTML=''; W=cont.clientWidth; const H=cont.clientHeight; if(!W) return;
     const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`},cont);
-    ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].forEach((m,i)=>{const t=el('text',{x:X(Date.UTC(2023,i,1))+3,y:15},svg);t.textContent=m;});
+    // up to ~1 year: month labels and daily ticks (major on the 1st); longer: year labels and monthly ticks (major in January)
+    const d0=new Date(o.t0), long=(o.t1-o.t0)/DAY>400, labs=[], tks=[];
+    if(!long){ for(let m=0;m<14;m++){const t=Date.UTC(d0.getUTCFullYear(),d0.getUTCMonth()+m,1);if(t>=o.t0&&t<=o.t1)labs.push([t,['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][new Date(t).getUTCMonth()]]);}
+      for(let d=0;d<=Math.ceil((o.t1-o.t0)/DAY);d++){const t=o.t0+d*DAY;tks.push([t,new Date(t).getUTCDate()===1]);} }
+    else { const every=W<700?2:1; for(let y=d0.getUTCFullYear();Date.UTC(y,0,1)<=o.t1;y++){const t=Date.UTC(y,0,1);if(t>=o.t0&&(y-d0.getUTCFullYear())%every===0)labs.push([t,String(y)]);}
+      for(let m=0;;m++){const t=Date.UTC(d0.getUTCFullYear(),d0.getUTCMonth()+m,1);if(t>o.t1)break;if(t>=o.t0)tks.push([t,new Date(t).getUTCMonth()===0]);} }
+    labs.forEach(([t,m])=>{const tx=el('text',{x:X(t)+3,y:15},svg);tx.textContent=m;});
     el('rect',{x:PAD,y:21,width:W-2*PAD,height:15,fill:'rgba(190,207,215,.5)'},svg);
-    for(let d=0;d<=365;d++){const x=X(o.t0+d*DAY),m=new Date(o.t0+d*DAY).getUTCDate()===1;el('line',{x1:x,x2:x,y1:m?18:23,y2:36,stroke:m?'rgba(255,255,255,.75)':'rgba(255,255,255,.2)','stroke-width':m?1:.6},svg);}
+    tks.forEach(([t,m])=>{const x=X(t);el('line',{x1:x,x2:x,y1:m?18:23,y2:36,stroke:m?'rgba(255,255,255,.75)':'rgba(255,255,255,.2)','stroke-width':m?1:.6},svg);});
     (o.ticks||[]).forEach(k=>el('line',{x1:X(k.t),x2:X(k.t),y1:k.y,y2:k.y+5,stroke:k.c,'stroke-width':1,opacity:.85},svg));
     ph=el('rect',{x:0,y:17,width:3,height:23,fill:'#fff'},svg);
     let drag=false; const at=ev=>{const r=svg.getBoundingClientRect();o.set(Math.max(o.min??o.t0,Math.min(o.max??o.t1,T(ev.clientX-r.left))));};
@@ -301,7 +369,7 @@ function frame(cell,o){
   if(!o.canvas) el('rect',{x:m.l,y:m.t,width:pw,height:phh,fill:'#152731'},svg);
   const g=el('g',{},svg);
   (o.xt||[]).forEach(([v,l])=>{const t=el('text',{x:X(v),y:H-m.b+14,'text-anchor':o.xtAnchor||'middle'},g);t.textContent=l; if(o.xgrid) el('line',{x1:X(v),x2:X(v),y1:m.t,y2:H-m.b,stroke:'#fff','stroke-opacity':.07},g);});
-  o.yt.forEach(v=>{const t=el('text',{x:m.l-5,y:Y(v)+4,'text-anchor':'end'},g);t.textContent=v; if(o.ygrid) el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:'#fff','stroke-opacity':.07},g);});
+  o.yt.forEach(yv=>{const [v,lab]=Array.isArray(yv)?yv:[yv,yv];const t=el('text',{x:m.l-5,y:Y(v)+4,'text-anchor':'end'},g);t.textContent=lab; if(o.ygrid) el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:'#fff','stroke-opacity':.07},g);});
   const ti=el('text',{x:m.l,y:15,style:'font-size:12.5px;fill:#fff;letter-spacing:.08em'},g); ti.textContent=o.title.toUpperCase();
   if(o.xlab){const xl=el('text',{x:m.l+pw,y:H-3,'text-anchor':'end',style:'fill:#7f9caa'},g);xl.textContent=o.xlab;}
   if(o.ylab){const yc=m.t+phh/2;const yl=el('text',{x:10,y:yc,'text-anchor':'middle',transform:`rotate(-90 10 ${yc})`,style:'fill:#7f9caa'},g);yl.textContent=o.ylab;}
@@ -420,10 +488,324 @@ document.getElementById('pRestart').addEventListener('click',()=>{setProg(0);gSt
 scrub.addEventListener('input',e=>{gStop();setProg(e.target.value/1000);});
 setBtn();
 
-function layout(){ if(activeTab==='p1'){buildMap();mapTL.build();} else {rows.forEach(r=>r.build());profTL.build();} }
+function layout(){ if(activeTab==='p1'){buildMap();mapTL.build();} else if(activeTab==='p2'){rows.forEach(r=>r.build());profTL.build();} else renderScope(); }
 let rz; const relayout=()=>{clearTimeout(rz);rz=setTimeout(layout,120);}; addEventListener('resize',relayout);
 if(window.ResizeObserver){let last='';new ResizeObserver(es=>{const k=es.map(e=>Math.round(e.contentRect.width)+'x'+Math.round(e.contentRect.height)).join();if(k!==last){last=k;relayout();}}).observe(document.getElementById('p2'));}
 setView('both'); mapTL.build(); setSel(tS);
+
+/* ================= NOTEBOOK SCOPES: All years / one year (data/summary_*.json) ================= */
+const SCOPES=DATA.scopes||[];
+const PRELIM_NOTE='Preliminary: these numbers will change once audit items M1, M2, M4, M5 and M7 are fixed (MEOP pressure QC, adjusted-only values, duplicate Argo index positions, straightness and grid-size effects).';
+let scope='pair', SD=null, pairTab='p1', scopeTab='s1';
+const scopeLabel=s=>s.scope==='all'?'All years':s.title;
+const dayMs=s=>td(s+'T00:00');
+const yrs=(a,b)=>{const y0=+a.slice(0,4),y1=new Date(dayMs(b)-DAY).getUTCFullYear();return y0===y1?`${y0}`:`${y0}–${y1}`;};
+const latLab=v=>`${Math.abs(+v.toFixed(2))}°${v<0?'S':'N'}`;
+const lonLab=v=>{const w=((v+540)%360)-180;return `${Math.abs(+w.toFixed(2))}°${w<0?'W':'E'}`;};
+const regTxt=r=>`${latLab(r.lat_min)}–${latLab(r.lat_max)}, ${lonLab(r.lon_min)}–${lonLab(r.lon_max)}`;
+const fmtN=v=>v==null?'–':typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:2}):String(v);
+const argoWho=s=>/US \(AOML\)/.test(s.source.argo)?'US Argo floats':'Argo floats (all nations)';
+const niceStep=(span,n)=>{const raw=span/n,p=10**Math.floor(Math.log10(raw));return [1,2,5,10].find(c=>c*p>=raw)*p;};
+const ticks=(a,b,st)=>{const o=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9;v+=st)o.push(+v.toFixed(6));return o;};
+const PCOL={argo:'#ffffff',seal:'#ffb13b'}, PNAME={argo:'Argo',seal:'Seal'};
+const LEG_PLAT='<div class="cb"><span class="sw" style="background:var(--argo)"></span>Argo float<span class="sw" style="background:var(--seal)"></span>Elephant seal</div>';
+
+function decoded(s){ if(s._tr) return s._tr; const t0=dayMs(s.period[0]), out=[];
+  ['argo','seal'].forEach(k=>(s.tracks[k]||[]).forEach(tr=>{let d=0,x=0,y=0;
+    out.push({k,id:tr.id,pts:tr.d.map((dd,i)=>{d+=dd;x+=tr.x[i];y+=tr.y[i];return {t:t0+d*DAY,lon:x/100,lat:y/100};})});}));
+  return s._tr=out; }
+
+/* top-bar stats and scope switch */
+const statEls=[...document.querySelectorAll('.top .stats')], PAIR_STATS=statEls.map(e=>e.innerHTML);
+function setStats(){ if(!SD){statEls.forEach((e,i)=>e.innerHTML=PAIR_STATS[i]);return;}
+  const st=(k,lab)=>`${lab} <span class="num">${SD.n[k].instruments.toLocaleString()}</span> &nbsp;Profiles <span class="num">${SD.n[k].profiles.toLocaleString()}</span>`;
+  statEls[0].innerHTML=st('argo','Floats'); statEls[1].innerHTML=st('seal','Tags'); }
+const scopeBox=document.getElementById('scopes');
+if(!SCOPES.length) scopeBox.style.display='none';
+[...SCOPES.map(s=>[s.scope,scopeLabel(s)]),['pair','One pair']].forEach(([k,lab])=>{
+  const b=document.createElement('button');b.className='scope';b.type='button';b.setAttribute('role','tab');b.dataset.scope=k;
+  b.textContent=lab;b.setAttribute('aria-selected',k===scope);b.addEventListener('click',()=>setScope(k));scopeBox.appendChild(b);});
+function setScope(k){
+  if(k===scope) return;
+  if(scope==='pair'){pairTab=activeTab;stopMap();gStop();} else {scopeTab=activeTab;smStop();}
+  scope=k; SD=k==='pair'?null:SCOPES.find(s=>s.scope===k);
+  scopeBox.querySelectorAll('.scope').forEach(b=>b.setAttribute('aria-selected',b.dataset.scope===k));
+  document.querySelectorAll('.tab').forEach(t=>t.style.display=(t.dataset.tab[0]==='p')===(k==='pair')?'':'none');
+  setStats(); hideTip();
+  document.querySelector(`.tab[data-tab="${k==='pair'?pairTab:scopeTab}"]`).click();
+}
+function scopeInfo(){ const s=SD; return `<b>${scopeLabel(s)}: notebook results</b><br>${s.source.notebook}, exported ${s.source.generated}.<br>Argo: ${s.source.argo}.<br>Seals: ${s.source.meop}.`+
+  (s.scope==='all'?`<br><span style="color:var(--yel)">${PRELIM_NOTE}</span>`:'')+
+  '<br><span class="k">Argo float data and metadata from the Argo GDAC, doi:10.17882/42182. Seal data collected and made freely available by the International MEOP Consortium and the national programs that contribute to it (meop.net). Bathymetry, coast, rivers and borders: Natural Earth.</span>'; }
+function setCap(p,s,text,legend){ p.querySelector('.ctext').innerHTML=(s.scope==='all'?`<span class="prelim" title="${PRELIM_NOTE}">Preliminary</span>`:'')+text; p.querySelector('.cbars').innerHTML=legend||''; }
+function renderScope(){ if(!SD) return; const p=document.getElementById(activeTab); if(!p) return;
+  if(activeTab!=='s2'){smStop();setStats();}                   // live counts only on the Movement tab
+  p.querySelectorAll('.cell').forEach(c=>{c.innerHTML='';c.style.cssText='';}); hideTip();
+  ({s1:renderCoverage,s2:renderMovement,s3:renderProfiles})[activeTab](p,SD); }
+const onHover=(svg,fn)=>{svg.addEventListener('mousemove',ev=>{const r=svg.getBoundingClientRect();fn(ev.clientX-r.left,ev.clientY-r.top,ev);});svg.addEventListener('mouseleave',hideTip);};
+const clipG=f=>{const g=el('g',{'clip-path':`url(#${f.cid})`});f.svg.insertBefore(g,f.top);return g;};
+
+/* basemap layers and colours of the One pair map, drawn into group g for projection X, Y over the area (x0, y0, w, h) */
+function drawBasemap(g,X,Y,x0,y0,w,h){
+  el('rect',{x:x0,y:y0,width:w,height:h,fill:OCEAN[0]},g);
+  // the bathymetry layers only cover 180–90°W, 20–68°N (make_basemap.py): paint the rest as deep ocean
+  el('path',{d:`M${x0},${y0}h${w}v${h}h${-w}Z M${X(-180)},${Y(68)}V${Y(20)}H${X(-90)}V${Y(68)}Z`,fill:OCEAN[OCEAN.length-1],'fill-rule':'evenodd'},g);
+  BASE.bathy.forEach((bb,i)=>el('path',{d:ringsD(bb.rings,X,Y),fill:OCEAN[i+1],'fill-rule':'evenodd'},g));
+  el('path',{d:ringsD(LAND,X,Y),fill:'var(--land)',stroke:'rgba(140,200,225,.35)','stroke-width':.7},g);
+  el('path',{d:ringsD(BASE.lakes,X,Y),fill:'#5cb3d4','fill-rule':'evenodd'},g);
+  el('path',{d:ringsD(BASE.rivers,X,Y,false),fill:'none',stroke:'rgba(110,190,222,.45)','stroke-width':.7},g);
+  el('path',{d:ringsD(BASE.states,X,Y,false),fill:'none',stroke:'rgba(160,200,215,.22)','stroke-width':.7},g);
+  el('path',{d:ringsD(BASE.borders,X,Y,false),fill:'none',stroke:'rgba(175,212,226,.45)','stroke-width':1},g);
+}
+const HEAT_RAMP={argo:stopsMap(['#3d5a68','#9db4bf','#ffffff']),seal:stopsMap(['#6b4a1f','#c98a35','#ffb13b'])};
+/* basemap panel: same layers and colours as the One pair map, Mercator, fitted to a box */
+function geoMap(cell,b,title){
+  // plot area inset by the same margins as frame() charts, so map and chart panels line up in a grid
+  const W=cell.clientWidth,H=cell.clientHeight,L=M_.l,TOP=M_.t,pw=W-M_.l-M_.r,h=H-M_.t-M_.b; if(pw<=0||h<=0) return null;
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`},cell), pad=.8;
+  const lo0=b.lon_min-pad,lo1=b.lon_max+pad,la0=b.lat_min-pad,la1=b.lat_max+pad;
+  const k=Math.min(pw/((lo1-lo0)*Math.PI/180),h/(merc(la1)-merc(la0)));
+  const cx=(lo0+lo1)/2,cy=(merc(la0)+merc(la1))/2, X=lon=>L+pw/2+(lon-cx)*Math.PI/180*k, Y=lat=>TOP+h/2-(merc(lat)-cy)*k;
+  const cid='k'+Math.random().toString(36).slice(2); el('rect',{x:L,y:TOP,width:pw,height:h},el('clipPath',{id:cid},el('defs',{},svg)));
+  const g=el('g',{'clip-path':`url(#${cid})`},svg);
+  drawBasemap(g,X,Y,L-10,TOP-10,pw+20,h+20);
+  const bx=r=>[X(r.lon_min),Y(r.lat_max),X(r.lon_max)-X(r.lon_min),Y(r.lat_min)-Y(r.lat_max)];
+  const [rx,ry,rw,rh]=bx(b);   // dim everything outside the analysis region
+  el('path',{d:`M${L-10},${TOP-10}h${pw+20}v${h+20}h${-pw-20}Z M${rx},${ry}v${rh}h${rw}v${-rh}Z`,fill:'rgba(13,26,32,.55)','fill-rule':'evenodd'},g);
+  const ti=el('text',{x:L,y:15,style:'font-size:12.5px;fill:#fff;letter-spacing:.08em'},svg); ti.textContent=title.toUpperCase();
+  el('rect',{x:L,y:TOP,width:pw,height:h,fill:'none',stroke:'rgba(255,255,255,.3)'},svg);
+  const boxRect=(r,st)=>{const [x,y,w,hh]=bx(r);return el('rect',{x,y,width:w,height:hh,fill:'none',...st},g);};
+  boxRect(b,{stroke:'var(--yel)','stroke-width':1.2,'stroke-dasharray':'5 4'});
+  return {svg,g,X,Y,W,H,boxRect};
+}
+/* lon/lat chart (frame) with true proportions at the mid-latitude; the Coverage grid sizes cells to the
+   region's shape, so the small range padding here only absorbs rounding */
+const geoAspect=b=>(b.lon_max-b.lon_min)*Math.cos((b.lat_min+b.lat_max)/2*Math.PI/180)/(b.lat_max-b.lat_min);
+function geoFrame(cell,b,title){
+  const pw=cell.clientWidth-M_.l-M_.r, ph=cell.clientHeight-M_.t-M_.b; if(pw<=0||ph<=0) return null;
+  const px=(b.lon_max-b.lon_min)*.02, py=(b.lat_max-b.lat_min)*.02, c=Math.cos((b.lat_min+b.lat_max)/2*Math.PI/180);
+  let x0=b.lon_min-px,x1=b.lon_max+px,y0=b.lat_min-py,y1=b.lat_max+py;
+  const w=(x1-x0)*c,h=y1-y0; if(w/h>pw/ph){const e=(w*ph/pw-h)/2;y0-=e;y1+=e;} else {const e=(h*pw/ph/c-(x1-x0))/2;x0-=e;x1+=e;}
+  const sx=niceStep(x1-x0,pw>260?4:3), sy=niceStep(y1-y0,4);
+  const f=frame(cell,{x:[x0,x1],y:[y0,y1],xt:ticks(x0,x1,sx).map(v=>[v,lonLab(v)]),yt:ticks(y0,y1,sy).map(v=>[v,latLab(v)]),xgrid:true,ygrid:true,title});
+  f.g=clipG(f);
+  el('path',{d:ringsD(LAND,f.X,f.Y),fill:'var(--land)',stroke:'rgba(140,200,225,.35)','stroke-width':.7},f.g);
+  f.inv=(mx,my)=>[x0+(mx-f.m.l)/f.pw*(x1-x0), y0+(f.H-f.m.b-my)/f.phh*(y1-y0)];
+  f.box=r=>el('rect',{x:f.X(r.lon_min),y:f.Y(r.lat_max),width:f.X(r.lon_max)-f.X(r.lon_min),height:f.Y(r.lat_min)-f.Y(r.lat_max),fill:'none',stroke:'var(--yel)','stroke-width':1.2,'stroke-dasharray':'5 4'},f.g);
+  return f;
+}
+
+/* ---- Coverage: map + heat maps + who sampled each cell + summary strip ---- */
+function renderCoverage(p,s){
+  const G2=s.grid, cnt={argo:new Map(),seal:new Map()}; let vmax=1;
+  ['argo','seal'].forEach(k=>s.counts[k].forEach(([i,j,n])=>{cnt[k].set(i+','+j,n);vmax=Math.max(vmax,n);}));
+  const rampA=HEAT_RAMP.argo, rampS=HEAT_RAMP.seal;
+  const lv=n=>Math.log(n)/Math.log(Math.max(vmax,2));
+  // even grid: every panel has the region's true shape, so no panel has empty margins. Desktop: whichever of
+  // 4-in-a-row or 2×2 gives the larger plots without scrolling (a 2×2 too tall for the screen is scaled to the
+  // screen height and centred); phones: 1 full-width column, cell height from the width
+  const grid=p.querySelector('.sgrid');
+  const fitGrid=()=>{ const asp=geoAspect(s.region), gap=10, mw=M_.l+M_.r, mh=M_.t+M_.b;
+    Object.assign(grid.style,{flex:'none',minHeight:'0',width:'',margin:'',gridTemplateRows:'none'});
+    const W=grid.clientWidth, avail=p.clientHeight-p.querySelector('.cap').offsetHeight-p.querySelector('.strip').offsetHeight-24;
+    const lay=cols=>{const rows=4/cols;let pw=(W-gap*(cols-1))/cols-mw,ph=pw/asp;const maxPh=(avail-gap*(rows-1))/rows-mh;
+      if(cols<4&&ph>maxPh){ph=maxPh;pw=ph*asp;} return {cols,pw,ph,area:pw*ph};};
+    const L=innerWidth<=900?{cols:1,pw:W-mw,ph:(W-mw)/asp}:[lay(4),lay(2)].sort((a,b)=>b.area-a.area)[0];
+    const gw=Math.round(L.cols*(L.pw+mw)+gap*(L.cols-1));
+    Object.assign(grid.style,{gridTemplateColumns:`repeat(${L.cols},minmax(0,1fr))`,gridAutoRows:Math.round(L.ph+mh)+'px',
+                              width:gw<W-1?gw+'px':'',margin:gw<W-1?'0 auto':''}); };
+  const sm=s.summary;
+  p.querySelector('.strip').innerHTML=`<table><tr><th></th>${sm.rows.map(r=>`<th>${r}</th>`).join('')}</tr>`+
+    [['argo','Argo float','var(--argo)'],['seal','Elephant seal','var(--seal)']].map(([k,l,c])=>`<tr><td><span class="dot" style="background:${c}"></span> ${l}</td>${(sm[k]||[]).map(v=>`<td>${fmtN(v)}</td>`).join('')}</tr>`).join('')+'</table>';
+  setCap(p,s,`Profiles per ${G2.dlon}°×${G2.dlat}° grid cell from ${s.n.argo.instruments.toLocaleString()} ${argoWho(s)} and ${s.n.seal.instruments.toLocaleString()} US-tagged northern elephant seals, ${yrs(...s.period)}, ${regTxt(s.region)} (yellow box); data from the Argo GDAC and MEOP-CTD 2024-03-08.`,
+    `<div class="cb">Argo per cell 1<i style="background:${grad(rampA)}"></i>${vmax.toLocaleString()}</div><div class="cb">Seal per cell 1<i style="background:${grad(rampS)}"></i>${vmax.toLocaleString()}</div>`+
+    '<div class="cb"><span class="sw" style="background:var(--argo)"></span>Argo only<span class="sw" style="background:var(--seal)"></span>Seal only<span class="sw" style="background:var(--both)"></span>Both</div>');
+  fitGrid();
+  const m=geoMap(p.querySelector('.c0'),s.region,'Where they sampled');
+  if(m){ ['argo','seal'].forEach(k=>{let d='';decoded(s).filter(t=>t.k===k).forEach(t=>t.pts.forEach(q=>{d+=`M${m.X(q.lon).toFixed(1)},${m.Y(q.lat).toFixed(1)}h0`;}));
+      el('path',{d,stroke:PCOL[k],'stroke-width':k==='argo'?1.8:2.2,'stroke-linecap':'round',opacity:k==='argo'?.5:.75},m.g);});
+    if(JSON.stringify(s.data_box)!==JSON.stringify(s.region)) m.boxRect(s.data_box,{stroke:'#fff','stroke-width':1,'stroke-dasharray':'1 3'}); }
+  const cg=f=>f.cg||(f.cg=el('g',{'shape-rendering':'crispEdges'},f.g));   // crisp edges: no seams between cells
+  const rect=(f,i,j,fill)=>{const x0=G2.lon0+i*G2.dlon,y0=G2.lat0+j*G2.dlat;el('rect',{x:f.X(x0),y:f.Y(y0+G2.dlat),width:f.X(x0+G2.dlon)-f.X(x0),height:f.Y(y0)-f.Y(y0+G2.dlat),fill},cg(f));};
+  const hover=f=>onHover(f.svg,(x,y,ev)=>{const [lon,lat]=f.inv(x,y),i=Math.floor((lon-G2.lon0)/G2.dlon),j=Math.floor((lat-G2.lat0)/G2.dlat);
+    if(i<0||j<0||i>=G2.nx||j>=G2.ny) return hideTip(); const x0=G2.lon0+i*G2.dlon,y0=G2.lat0+j*G2.dlat;
+    showTip(`<b>${latLab(y0)}–${latLab(y0+G2.dlat)}, ${lonLab(x0)}–${lonLab(x0+G2.dlon)}</b><br>Argo: ${(cnt.argo.get(i+','+j)||0).toLocaleString()} profiles<br>Seal: ${(cnt.seal.get(i+','+j)||0).toLocaleString()} profiles`,ev);});
+  [['c1','argo','Argo profiles per cell',rampA],['c2','seal','Seal profiles per cell',rampS]].forEach(([c,k,title,ramp])=>{
+    const f=geoFrame(p.querySelector('.'+c),s.region,title); if(!f) return;
+    s.counts[k].forEach(([i,j,n])=>rect(f,i,j,rgb(ramp(lv(n))))); f.box(s.region); hover(f);});
+  const fw=geoFrame(p.querySelector('.c3'),s.region,'Who sampled each cell');
+  if(fw){ new Set([...cnt.argo.keys(),...cnt.seal.keys()]).forEach(key=>{const [i,j]=key.split(',').map(Number),a=cnt.argo.has(key),b=cnt.seal.has(key);
+      rect(fw,i,j,a&&b?'var(--both)':a?'var(--argo)':'var(--seal)');}); fw.box(s.region); hover(fw); }
+}
+
+/* ---- Movement: tracks + speed histograms (total, east-west, north-south) ---- */
+function hist(cell,o){
+  if(!cell.clientWidth) return;
+  const sum=a=>a.reduce((x,y)=>x+y,0)||1, A=o.a.map(v=>v/sum(o.a)), Sh=o.s.map(v=>v/sum(o.s)), E=o.edges;
+  const yv=v=>o.logy?(v>0?Math.max(-4,Math.log10(v)):-4):v, ymax=o.logy?0:(Math.max(...A,...Sh)*1.12||1);
+  const yt=o.logy?[[-4,'0.01%'],[-3,'0.1%'],[-2,'1%'],[-1,'10%'],[0,'100%']]:ticks(0,ymax,niceStep(ymax,3)).map(v=>[v,Math.round(v*100)+'%']);
+  const f=frame(cell,{x:[E[0],E[E.length-1]],y:[o.logy?-4:0,ymax],yt,xt:o.xt,xgrid:true,ygrid:true,title:o.title,xlab:o.xlab,ylab:'share of steps'});
+  const g=clipG(f), base=f.Y(yv(0)).toFixed(1);
+  const step=arr=>{let d=`M${f.X(E[0]).toFixed(1)},${base}`;arr.forEach((v,i)=>{d+=`V${f.Y(yv(v)).toFixed(1)}H${f.X(E[i+1]).toFixed(1)}`;});return d+`V${base}`;};
+  if(o.zero) el('line',{x1:f.X(0),x2:f.X(0),y1:f.m.t,y2:f.m.t+f.phh,stroke:'rgba(255,255,255,.35)'},g);
+  el('path',{d:step(Sh)+'Z',fill:'rgba(255,177,59,.28)',stroke:PCOL.seal,'stroke-width':1.4},g);
+  el('path',{d:step(A),fill:'none',stroke:PCOL.argo,'stroke-width':1.4},g);
+  (o.marks||[]).forEach(([x,c])=>{if(x!=null&&isFinite(x)) el('line',{x1:f.X(x),x2:f.X(x),y1:f.m.t,y2:f.m.t+f.phh,stroke:c,'stroke-dasharray':'3 3'},g);});
+  const nt=el('text',{x:f.W-f.m.r,y:15,'text-anchor':'end'},f.top); nt.textContent=o.note;
+  onHover(f.svg,(x,y,ev)=>{const xv=E[0]+(x-f.m.l)/f.pw*(E[E.length-1]-E[0]),i=E.findIndex((e,k)=>k<E.length-1&&xv>=e&&xv<E[k+1]);
+    if(i<0) return hideTip(); const pc=v=>(v*100).toFixed(v<.001?3:1)+'%';
+    showTip(`<b>${o.binLab(E[i],E[i+1],i,E.length-2)}</b><br>Argo: ${o.a[i].toLocaleString()} steps (${pc(A[i])})<br>Seal: ${o.s[i].toLocaleString()} steps (${pc(Sh[i])})`,ev);});
+}
+/* animated map: same controls, classes and helpers as the One pair Movement tab (makeTimeline, headAt, setVB,
+   attachPane for dragging); the moving dots, fading trails and the heat map are drawn on a canvas layer above the
+   SVG basemap (the basemap is opaque, so a canvas under it would be hidden) */
+const SM={scope:null,t:0,playing:false,raf:0,last:0,view:'both',zoom:1,heat:false,side:true,panes:[],tl:null,heads:{argo:[],seal:[]},stat:''};
+const SVIEWS=['both','argo','seal','split'], SVLAB={both:'Both',argo:'Argo',seal:'Seal',split:'Side by side'};
+function smPrep(s){ if(s._mv) return s._mv;
+  const th=s.tracks.thin.every_k_days, t0=dayMs(s.period[0]), t1=dayMs(s.period[1])-1, span=(t1-t0)/DAY, plat={}; let vmax=1;
+  ['argo','seal'].forEach(k=>{let c=0;
+    plat[k]={k,gap:Math.max(15,4*th[k])*DAY,                       // longer gap = left the region: hide, don't interpolate
+             win:Math.max(1.5*th[k],k==='argo'?12:3)*DAY,          // "active" = reported within this window
+             tracks:decoded(s).filter(x=>x.k===k),cum:(s.daily?.[k]||[]).map(v=>c+=v),cells:[]};});
+  if(s.heat_time) ['argo','seal'].forEach(k=>(s.heat_time[k]||[]).forEach(a=>{let b=0,c=0;const bins=[],cum=[];
+    for(let i=2;i<a.length;i+=2){b+=a[i];c+=a[i+1];bins.push(b);cum.push(c);} plat[k].cells.push({ix:a[0],iy:a[1],bins,cum});vmax=Math.max(vmax,c);}));
+  return s._mv={t0,t1,span,plat,vmax,trail:(span>400?120:30)*DAY,binMs:(s.heat_time?.bin_days||1)*DAY,
+                rate:(t1-t0)/(span>400?300000:110000)};   // 1×: one year in ~110 s; all years in ~5 min (~25 s per year)
+}
+function smHead(tr,t,P){ const h=headAt(tr,t); if(!h) return null; const p=tr.pts;
+  if(h.i>=p.length) return t-p[p.length-1].t<=P.win?h:null;
+  const a=p[h.i-1], b=p[h.i];
+  if(b.t-a.t>P.gap) return t-a.t<=P.win?{lon:a.lon,lat:a.lat,i:h.i}:null;
+  return h; }
+function smStop(){ SM.playing=false; cancelAnimationFrame(SM.raf); const b=document.getElementById('sPlay'); b.innerHTML=PLAY_SVG; b.setAttribute('aria-label','Play'); }
+function smStep(ts){ if(!SM.playing||!SD||!SD._mv) return; const M=SD._mv, dt=SM.last?Math.min(ts-SM.last,100):16; SM.last=ts;
+  SM.t=Math.min(M.t1,SM.t+dt*speed*M.rate); smDraw(); if(SM.t>=M.t1){smStop();return;} SM.raf=requestAnimationFrame(smStep); }
+function smPane(P,s){
+  const svg=P.svg,W=P.div.clientWidth,H=P.div.clientHeight; if(!W||!H) return; svg.innerHTML='';
+  const TOP=44,BOT=84,b=s.region;
+  const k=Math.min(W/((b.lon_max-b.lon_min)*Math.PI/180),(H-TOP-BOT)/(merc(b.lat_max)-merc(b.lat_min)))*0.96;
+  const cx=(b.lon_min+b.lon_max)/2, cy=(merc(b.lat_min)+merc(b.lat_max))/2, midY=TOP+(H-TOP-BOT)/2;
+  const X=lon=>W/2+(lon-cx)*Math.PI/180*k, Y=lat=>midY-(merc(lat)-cy)*k, z=SM.zoom;
+  Object.assign(P,{X,Y,W,H,z,u:1/z,home:[W/2,H/2]});
+  const g=el('g',{},svg); drawBasemap(g,X,Y,-5*W,-5*H,11*W,11*H);
+  el('rect',{x:X(b.lon_min),y:Y(b.lat_max),width:X(b.lon_max)-X(b.lon_min),height:Y(b.lat_min)-Y(b.lat_max),fill:'none',stroke:'var(--yel)','stroke-width':1.2,'stroke-dasharray':'5 4'},g);
+  const dpr=devicePixelRatio||1; P.cv.width=Math.round(W*dpr); P.cv.height=Math.round(H*dpr);
+  setVB(P);
+}
+function smBuild(s){
+  const host=document.getElementById('smaps'); host.className=SM.view==='split'?'split':''; host.innerHTML='';
+  const defs={both:[['argo','seal']],argo:[['argo']],seal:[['seal']],split:[['argo'],['seal']]}[SM.view];
+  SM.panes=defs.map(pl=>{ const div=document.createElement('div');div.className='pane';host.appendChild(div);
+    const svg=el('svg',{preserveAspectRatio:'none'},div), cv=document.createElement('canvas'); div.appendChild(cv);
+    if(pl.length===1){const t=document.createElement('div');t.className='ptitle';t.innerHTML=`<span class="dot" style="background:${PCOL[pl[0]]}"></span>${pl[0]==='argo'?argoWho(s):'Elephant seals'}`;div.appendChild(t);}
+    const P={div,svg,cv,ctx:cv.getContext('2d'),pl,pan:[0,0],heads:[]};
+    attachPane(P);                                    // drag to pan, as on the One pair map
+    svg.addEventListener('pointermove',ev=>{ if(svg.classList.contains('drag')){smDraw();return;}
+      const r=svg.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top; let b=null,bd=10;
+      P.heads.forEach(h=>{const d=Math.hypot(h[0]-x,h[1]-y);if(d<bd){bd=d;b=h;}});
+      if(!b) return hideTip(); showTip(`<b>${b[2]==='argo'?'Argo float':'Elephant seal'} ${b[3].id}</b><br>${fmtDate(SM.t)}<br><span class="k">${ll(b[4].lat,b[4].lon)}</span>`,ev);});
+    smPane(P,s); return P; });
+  document.getElementById('sView').title=`View: ${SVLAB[SM.view]} · click for ${SVLAB[SVIEWS[(SVIEWS.indexOf(SM.view)+1)%SVIEWS.length]]}`;
+}
+function smCount(c,bin){ let lo=0,hi=c.bins.length-1,r=-1; while(lo<=hi){const m=(lo+hi)>>1; if(c.bins[m]<=bin){r=m;lo=m+1;} else hi=m-1;} return r<0?0:c.cum[r]; }
+function smDraw(){
+  const s=SD, M=s&&s._mv; if(!M||activeTab!=='s2') return; const t=SM.t, dpr=devicePixelRatio||1, G2=s.grid;
+  ['argo','seal'].forEach(k=>{const P=M.plat[k];SM.heads[k]=[];P.tracks.forEach(tr=>{const h=smHead(tr,t,P);if(h)SM.heads[k].push([tr,h]);});});
+  const bin=Math.floor((t-M.t0)/M.binMs), lv=n=>Math.log(n)/Math.log(Math.max(M.vmax,2));
+  let heat=null;
+  if(SM.heat){ heat={argo:new Map(),seal:new Map()}; ['argo','seal'].forEach(k=>M.plat[k].cells.forEach(c=>{const n=smCount(c,bin);if(n)heat[k].set(c.ix+','+c.iy,[c.ix,c.iy,n]);})); }
+  SM.panes.forEach(P=>{ if(!P.W) return; const c=P.ctx, z=P.z, vb0=P.home[0]+P.pan[0]-P.W/z/2, vb1=P.home[1]+P.pan[1]-P.H/z/2;
+    c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,P.cv.width,P.cv.height);
+    c.setTransform(dpr*z,0,0,dpr*z,-dpr*z*vb0,-dpr*z*vb1);
+    if(heat){ const cell=(ix,iy,fill)=>{const x0=G2.lon0+ix*G2.dlon,y0=G2.lat0+iy*G2.dlat;c.fillStyle=fill;c.fillRect(P.X(x0),P.Y(y0+G2.dlat),P.X(x0+G2.dlon)-P.X(x0),P.Y(y0)-P.Y(y0+G2.dlat));};
+      if(P.pl.length>1){ c.globalAlpha=.6; new Set([...heat.argo.keys(),...heat.seal.keys()]).forEach(key=>{const a=heat.argo.get(key),b=heat.seal.get(key),q=a||b;
+          cell(q[0],q[1],a&&b?'#66c6e8':a?'#ffffff':'#ffb13b');}); }
+      else { const k=P.pl[0]; c.globalAlpha=.8; heat[k].forEach(([ix,iy,n])=>cell(ix,iy,rgb(HEAT_RAMP[k](lv(n))))); }
+      c.globalAlpha=1; }
+    P.heads=[];
+    P.pl.forEach(k=>{ const pp=M.plat[k]; c.strokeStyle=PCOL[k]; c.lineWidth=(k==='argo'?1.3:1.7)/z; c.lineCap='round';
+      SM.heads[k].forEach(([tr,h])=>{ const x0=P.X(h.lon),y0=P.Y(h.lat); let px=x0,py=y0;
+        for(let j=h.i-1;j>=0;j--){ const q=tr.pts[j], age=t-q.t; if(age>M.trail||(j<h.i-1&&tr.pts[j+1].t-q.t>pp.gap)) break;
+          const qx=P.X(q.lon),qy=P.Y(q.lat); c.globalAlpha=Math.max(0,.8*(1-age/M.trail)); c.beginPath();c.moveTo(px,py);c.lineTo(qx,qy);c.stroke(); px=qx;py=qy; }
+        P.heads.push([(x0-vb0)*z,(y0-vb1)*z,k,tr,h]); }); c.globalAlpha=1; });
+    P.pl.forEach(k=>{ c.fillStyle=PCOL[k]; c.strokeStyle='#13222a'; c.lineWidth=1/z; const r=(k==='argo'?2.8:3.6)/z;
+      SM.heads[k].forEach(([,h])=>{c.beginPath();c.arc(P.X(h.lon),P.Y(h.lat),r,0,7);c.fill();c.stroke();}); });
+  });
+  document.getElementById('sDate').textContent=fmtDate(t);
+  if(SM.tl) SM.tl.update(t);
+  const d=Math.floor((t-M.t0)/DAY), so=k=>{const cu=M.plat[k].cum;return d<0||!cu.length?0:cu[Math.min(d,cu.length-1)];};
+  const html=['argo','seal'].map(k=>`${k==='argo'?'Floats':'Tags'} active <span class="num">${SM.heads[k].length.toLocaleString()}</span> &nbsp;Profiles so far <span class="num">${so(k).toLocaleString()}</span>`);
+  if(html.join()!==SM.stat){SM.stat=html.join();statEls[0].innerHTML=html[0];statEls[1].innerHTML=html[1];}
+}
+function renderMovement(p,s){
+  const M=smPrep(s);
+  if(SM.scope!==s.scope){smStop();SM.scope=s.scope;SM.t=M.t0;SM.zoom=1;}
+  const th=s.tracks.thin.every_k_days, kt=k=>k===1?'up to one position per day':`one position per ${k} days`, G2=s.grid;
+  setCap(p,s,`Floats and seals moving along their tracks (${th.argo===th.seal?kt(th.argo):`Argo ${kt(th.argo)}, seals ${kt(th.seal)}`}), ${yrs(...s.period)}: each dot is an instrument that reported in the last few days, with a ${Math.round(M.trail/DAY)}-day fading trail; the heat map adds up profiles per ${G2.dlon}°×${G2.dlat}° cell to the date shown; Argo GDAC and MEOP-CTD 2024-03-08.`,
+    LEG_PLAT+`<button class="pill" id="sHeat" aria-pressed="${SM.heat}">Heat map</button><button class="pill" id="sSideBtn" aria-pressed="${SM.side}">Speed charts</button>`);
+  document.getElementById('sHeat').addEventListener('click',()=>{SM.heat=!SM.heat;document.getElementById('sHeat').setAttribute('aria-pressed',SM.heat);smDraw();});
+  document.getElementById('sSideBtn').addEventListener('click',()=>{SM.side=!SM.side;renderScope();});
+  document.getElementById('sSide').classList.toggle('off',!SM.side);
+  // phones: the map and its controls fill the first screen under the caption; the charts follow on scroll
+  const smap=p.querySelector('.smap'); smap.style.height=innerWidth<=900?Math.max(380,innerHeight-document.querySelector('.top').offsetHeight-p.querySelector('.cap').offsetHeight)+'px':'';
+  smBuild(s);
+  const tk=[]; ['argo','seal'].forEach((k,r)=>{const dl=s.daily?.[k]||[], step=M.span>400?30:1;
+    for(let i=0;i<dl.length;i+=step){if(dl.slice(i,i+step).some(v=>v>0))tk.push({t:M.t0+i*DAY,c:PCOL[k],y:40+6*r});}});
+  SM.tl=makeTimeline(document.getElementById('sTL'),{t0:M.t0,t1:M.t1,get:()=>SM.t,set:t=>{smStop();SM.t=t;smDraw();},ticks:tk});
+  SM.tl.build(); SM.stat=''; smDraw();
+  if(!SM.side) return;
+  const sp=s.speed, med=sp.median;
+  hist(p.querySelector('.c1'),{edges:sp.log10_edges,a:sp.argo,s:sp.seal,title:'Speed',xlab:'km/day (log scale)',
+    xt:[[-1,'0.1'],[0,'1'],[1,'10'],[2,'100']],marks:[[med.argo&&Math.log10(med.argo),PCOL.argo],[med.seal&&Math.log10(med.seal),PCOL.seal]],
+    note:`median Argo ${fmtN(med.argo)} · seal ${fmtN(med.seal)}`,binLab:(a,b)=>`${+(10**a).toPrecision(2)}–${+(10**b).toPrecision(2)} km/day`});
+  const uv=(c,o,title,lab)=>hist(p.querySelector(c),{edges:o.edges,a:o.argo,s:o.seal,title,xlab:lab,logy:true,zero:true,
+    xt:[-150,-100,-50,0,50,100,150].map(v=>[v,String(v)]),note:`mean Argo ${fmtN(o.mean.argo)} · seal ${fmtN(o.mean.seal)}`,
+    binLab:(a,b,i,last)=>i===0?`≤ ${b} km/day`:i===last?`≥ ${a} km/day`:`${a} to ${b} km/day`});
+  uv('.c2',s.u,'East–west u','km/day, + = east'); uv('.c3',s.v,'North–south v','km/day, + = north');
+}
+
+/* ---- Profiles: mean T and S with ±1 SD bands, and profiles reaching each depth ---- */
+function renderProfiles(p,s){
+  const P=s.profiles, D=P.depth, ks=['argo','seal'].filter(k=>P[k]&&P[k].n_profiles);
+  const ok=(k,v,i)=>P[k]['n_'+v][i]>=5&&P[k][v+'_mean'][i]!=null;
+  let zmax=0; ks.forEach(k=>D.forEach((z,i)=>{if(ok(k,'T',i)||ok(k,'S',i)) zmax=Math.max(zmax,z);}));
+  zmax=Math.max(100,Math.ceil(zmax/100)*100); const yt=ticks(0,zmax,niceStep(zmax,4));
+  setCap(p,s,`Mean temperature and salinity (±1 SD band) and the number of profiles reaching each depth: ${(P.argo?.n_profiles||0).toLocaleString()} Argo and ${(P.seal?.n_profiles||0).toLocaleString()} seal profiles in ${regTxt(s.data_box)}, ${yrs(...s.data_period)}; Argo GDAC (QC 1–2) and MEOP-CTD 2024-03-08 (QC 1 or 8); depths with fewer than 5 profiles are not drawn.`,LEG_PLAT);
+  const near=(f,y)=>{const z=(y-f.m.t)/f.phh*zmax;let bi=0;D.forEach((d,i)=>{if(Math.abs(d-z)<Math.abs(D[bi]-z))bi=i;});return bi;};
+  const prof=(cell,v,title,unit,nd)=>{ if(!cell.clientWidth) return;
+    let lo=Infinity,hi=-Infinity; ks.forEach(k=>D.forEach((_,i)=>{if(!ok(k,v,i))return;const mu=P[k][v+'_mean'][i],sd=P[k][v+'_sd'][i]||0;lo=Math.min(lo,mu-sd);hi=Math.max(hi,mu+sd);}));
+    if(!isFinite(lo)){lo=0;hi=1;} const padx=(hi-lo)*.06; lo-=padx; hi+=padx; const st=niceStep(hi-lo,4);
+    const f=frame(cell,{x:[lo,hi],y:[0,zmax],inv:true,yt,xt:ticks(lo,hi,st).map(x=>[x,x.toFixed(st<1?1:0)]),xgrid:true,ygrid:true,title,xlab:unit,ylab:'pressure (dbar)'});
+    const g=clipG(f);
+    ks.forEach(k=>{const segs=[];let cur=[];D.forEach((_,i)=>{if(ok(k,v,i))cur.push(i);else if(cur.length){segs.push(cur);cur=[];}});if(cur.length)segs.push(cur);
+      segs.forEach(sg=>{const mu=i=>P[k][v+'_mean'][i],sd=i=>P[k][v+'_sd'][i]||0;
+        if(sg.length>1) el('path',{d:'M'+sg.map(i=>f.X(mu(i)-sd(i)).toFixed(1)+','+f.Y(D[i]).toFixed(1)).join('L')+'L'+sg.slice().reverse().map(i=>f.X(mu(i)+sd(i)).toFixed(1)+','+f.Y(D[i]).toFixed(1)).join('L')+'Z',fill:PCOL[k],opacity:k==='argo'?.14:.2},g);
+        el('path',{d:'M'+sg.map(i=>f.X(mu(i)).toFixed(1)+','+f.Y(D[i]).toFixed(1)).join('L'),fill:'none',stroke:PCOL[k],'stroke-width':2},g);
+        if(D.length<30) sg.forEach(i=>el('circle',{cx:f.X(mu(i)),cy:f.Y(D[i]),r:2.6,fill:PCOL[k],stroke:'#0d1a20','stroke-width':1},g));});});
+    onHover(f.svg,(x,y,ev)=>{if(y<f.m.t||y>f.m.t+f.phh) return hideTip(); const i=near(f,y);
+      showTip(`<b>${D[i]} dbar</b>`+ks.map(k=>`<br>${PNAME[k]}: ${P[k][v+'_mean'][i]==null?'–':P[k][v+'_mean'][i].toFixed(nd)+' ± '+(P[k][v+'_sd'][i]??0).toFixed(nd)+' '+unit} (n = ${P[k]['n_'+v][i].toLocaleString()})`).join(''),ev);}); };
+  prof(p.querySelector('.c0'),'T','Temperature','°C',2); prof(p.querySelector('.c1'),'S','Salinity','PSS-78',3);
+  const cell=p.querySelector('.c2'); if(!cell.clientWidth) return;
+  const nmax=Math.max(10,...ks.flatMap(k=>P[k].n_T)), xm=Math.ceil(Math.log10(nmax)+.05);
+  const f=frame(cell,{x:[0,xm],y:[0,zmax],inv:true,yt,xt:[...Array(xm+1).keys()].map(e=>[e,(10**e).toLocaleString()]),xgrid:true,ygrid:true,title:'Profiles per depth',xlab:'count (log)',ylab:'pressure (dbar)'});
+  const g=clipG(f); el('line',{x1:f.X(Math.log10(5)),x2:f.X(Math.log10(5)),y1:f.m.t,y2:f.m.t+f.phh,stroke:'rgba(255,255,255,.35)','stroke-dasharray':'1 3'},g);
+  ks.forEach(k=>{let d='',pen=false;D.forEach((z,i)=>{const n=P[k].n_T[i];if(n>0){d+=(pen?'L':'M')+f.X(Math.log10(n)).toFixed(1)+','+f.Y(z).toFixed(1);pen=true;}else pen=false;});
+    el('path',{d,fill:'none',stroke:PCOL[k],'stroke-width':2},g);});
+  onHover(f.svg,(x,y,ev)=>{if(y<f.m.t||y>f.m.t+f.phh) return hideTip(); const i=near(f,y);
+    showTip(`<b>${D[i]} dbar</b>`+ks.map(k=>`<br>${PNAME[k]}: ${P[k].n_T[i].toLocaleString()} profiles with temperature`).join(''),ev);});
+}
+
+// scope Movement controls (static elements, wired once): play, view toggle, zoom
+(()=>{ const b=document.getElementById('sPlay'); b.innerHTML=PLAY_SVG;
+  b.addEventListener('click',()=>{ if(SM.playing) return smStop(); const M=SD&&SD._mv; if(!M) return; if(SM.t>=M.t1) SM.t=M.t0;
+    SM.playing=true; SM.last=0; b.innerHTML=PAUSE_SVG; b.setAttribute('aria-label','Pause'); SM.raf=requestAnimationFrame(smStep); });
+  document.getElementById('sView').addEventListener('click',()=>{SM.view=SVIEWS[(SVIEWS.indexOf(SM.view)+1)%SVIEWS.length];SM.zoom=1;hideTip();if(SD){smBuild(SD);smDraw();}});
+  const zb=f=>{SM.zoom=Math.max(.6,Math.min(10,SM.zoom*f));if(SD){SM.panes.forEach(P=>smPane(P,SD));smDraw();}};
+  document.getElementById('szin').addEventListener('click',()=>zb(1.6)); document.getElementById('szout').addEventListener('click',()=>zb(1/1.6)); })();
+
+// open on the 2022 scope when its summary is present (otherwise the page stays on One pair)
+const START_SCOPE='2022';
+if(SCOPES.some(s=>s.scope===START_SCOPE)) setScope(START_SCOPE);
 </script>
 </body>
 </html>
