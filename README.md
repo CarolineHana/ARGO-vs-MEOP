@@ -63,11 +63,51 @@ The scope switch at the top left adds three views built from the notebooks. They
   - **Gap filling**: floats are released to reach the cells real floats and seals missed each year. This is a **best-case benchmark**, because it uses gaps a planner could not know in advance.
   - **Adaptive sampling**: Baseline releases, but floats profile every 2 days inside seal hotspots and every 15 days elsewhere.
 
-  The **Compare** tab shows coverage over time with the spread over 10 random seeds, a metrics table, the validation of virtual against real floats, and the list of assumptions. The main assumptions are:
+  The **Compare** tab answers one question: what does each strategy add compared with today's network? It shows one headline number per strategy and coverage over time. The validation, the hotspot overlap, the full results with the rolling variants and the assumptions are in the page's help panel (**Simulation details**) and below. The main assumptions are:
   - The current field is constant in time, with eddies represented as random motion.
   - Releases are allowed anywhere in the box, whereas real deployments are limited to where ships go.
   - Seal hotspots come from 2004–2009 seals and are scored against 2010–2015 seals, which are mostly from 2014–2015. A rolling variant of Seal-guided deployment and Adaptive sampling uses the previous 2 years of seals instead. Hotspots shift between years, so the two maps overlap little.
   - If the validation fails, the notebook stops before running any strategy.
+
+### Simulation results (preliminary)
+
+From `data/summary_sim.json` (66 virtual floats per strategy, 150 profiles per float, 10 random seeds). The page's Compare tab shows one headline number per strategy; these are the full results, also under **How to use this → Simulation details** on the page.
+
+**Validation** (Baseline virtual floats vs real US floats). The notebook stops if it fails. With each float's real profile count, the coverage check failed, so every float gets 150 profiles and coverage is compared with the real floats' first 150 profiles (like for like):
+
+| | Real | Virtual | Ratio | Limit |
+|---|---|---|---|---|
+| Median speed (km/day) | 1.50 | 1.50 | 1.00 | ±25% |
+| Distance from release, 1 year (km) | 218 | 242 | 1.11 | ×1.5 |
+| Distance from release, 3 years (km) | 468 | 495 | 1.06 |  |
+| Ocean cells sampled, last 90 days (%) | 6.0 | 6.1 | 1.03 | ±20% |
+| Profiles | 5,159 | 4,845 | 0.94 |  |
+
+**Seal hotspots shift between years.** The map that guides the strategies (2004–2009, 47 tags, 7,053 profiles) and the one that scores them (2010–2015, 50 tags, 17,923 profiles, 92% of them from 2014–2015) overlap little: hotspot overlap (Jaccard) 0.19, rank correlation 0.26. The rolling variants use the previous 2 years of seals instead.
+
+**All results**, mean (min–max) over the seeds:
+
+| Strategy | Cells sampled, last 90 days (%) | Cells ever sampled (%) | Seal hotspots reached each year (%) | Missed cell-years reached | Profiles used | Hotspot revisit, 2010–2015 (days)¹ | Distance after 1 year (km) | Distance after 3 years (km) |
+|---|---|---|---|---|---|---|---|---|
+| Baseline | 6.1 (5.6–6.4) | 67.3 (64.6–71.2) | 14.1 (10.5–16.8) | 239 (203–273) | 4,845 (4,560–5,108) | 1,716 (548–2,191) | 225 (202–279) | 467 (392–567) |
+| Seal-guided deployment | 7.1 (6.1–7.8) | 60.8 (54.5–64.8) | 17.9 (13.6–21.7) | 321 (276–355) | 6,251 (4,945–6,875) | 561 (313–1,096) | 239 (213–273) | 509 (450–588) |
+| Gap filling (best case) | 6.8 (5.8–7.3) | 63.0 (56.6–66.9) | 8.5 (5.6–12.3) | 534 (475–580) | 6,143 (5,354–6,563) | 1,561 (639–2,191) | 254 (234–281) | 642 (535–765) |
+| Adaptive sampling | 5.0 (4.5–5.5) | 63.1 (58.7–66.7) | 12.3 (9.5–15.6) | 202 (168–243) | 5,089 (4,669–5,389) | 2,081 (1,096–2,191) | 227 (202–282) | 491 (397–660) |
+| Seal-guided deployment (rolling 2-year map) | 7.1 (6.4–7.9) | 69.9 (67.6–72.8) | 15.2 (12.4–18.1) | 343 (275–395) | 6,156 (5,471–6,660) | 312 (243–438) | 240 (222–255) | 513 (444–588) |
+| Adaptive sampling (rolling 2-year map) | 5.8 (5.4–6.1) | 67.0 (64.0–70.9) | 13.9 (10.4–16.5) | 222 (193–259) | 4,466 (4,054–4,797) | 1,826 (730–2,191) | 225 (202–279) | 467 (383–567) |
+
+¹ Median over 2010–2015 hotspot cells of 6 years divided by the profiles there; 2,191 days means more than half of the hotspot cells got no profile, so this measure mostly says “never visited” at this network size.
+
+**All assumptions** (from the notebook):
+
+- Simulation, not observations: virtual floats drift in a current field estimated from real US Argo floats, 2004-2015.
+- The field is the net drift between surfacings (about 9 days at the ~1000 dbar parking depth plus a few hours at the surface and in ascent/descent); surface drift is not modelled separately.
+- The field is constant in time (no seasons or year-to-year change); eddies are represented statistically by a random velocity with the observed variance, not reproduced individually.
+- Each virtual float has 150 profiles (validation with the real floats' own profile counts failed, so all floats get the same battery and the total budget is 150 x the number of floats); floats stop when they hit land, leave the region, or use up their battery. On the shelf and slope they keep drifting, as real floats do.
+- Releases are allowed anywhere in the region; real deployments are limited to where ships go.
+- Seal hotspots come from 2004-2009 seals (what a planner would know) and are evaluated against 2010-2015 seals.
+- Gap filling uses each year's real gaps, which a planner could not know in advance: it is a best-case benchmark, not a realistic plan.
+- Adaptive sampling assumes the float carries the hotspot map and knows its position at each surfacing.
 
 ## What the comparison shows (2022)
 

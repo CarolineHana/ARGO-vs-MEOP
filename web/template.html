@@ -120,16 +120,32 @@ body{background:var(--bg);color:var(--txt);font:13px/1.35 "Roboto Condensed","Ar
 .qbar .mzoom{position:static;flex-direction:row}
 .qbar .pdate{min-width:110px;font-size:20px}
 .mpick{display:none}
-.cmpgrid{flex:none;display:grid;grid-template-columns:1.5fr 1fr;gap:14px;height:min(52vh,460px)}
-.side2{overflow:auto;font-size:12.5px;color:var(--txt2);line-height:1.4}
-.side2 h4,.mnotes h4{margin:2px 0 6px;font-size:12.5px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:#fff}
-.side2 table{border-collapse:collapse;width:100%;margin-bottom:10px}
-.side2 td,.side2 th{padding:2px 6px;text-align:right;font-weight:400;font-variant-numeric:tabular-nums}
-.side2 td:first-child,.side2 th:first-child{text-align:left;padding-left:0}
-.side2 th{color:var(--txt2)} .side2 td{color:#fff}
-.ok{color:#8fd18f!important}.bad{color:#ff8a7a!important}
-.mnotes{font-size:12.5px;color:var(--txt2);line-height:1.45;padding:8px 0 14px;columns:2 420px;column-gap:28px}
-.mnotes ul{margin:0;padding-left:18px}.mnotes li{margin-bottom:3px;break-inside:avoid}
+.cards{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:14px 0 10px}
+.card{border:1px solid var(--line);border-top:3px solid var(--c);border-radius:4px;padding:10px 12px 12px;background:rgba(255,255,255,.03);min-width:0}
+.card h3{margin:0 0 6px;font-size:12.5px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.card h3 .bc{color:var(--txt2);text-transform:none;letter-spacing:0}
+.card .big{font-size:30px;font-weight:300;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+.card .big.txt{font-size:22px;padding:4px 0 3px}
+.card .what{font-size:12px;color:var(--txt2);margin:2px 0 8px}
+.card p{margin:0;font-size:13px;line-height:1.4;color:var(--txt)}
+#m2 .chart{flex:1;min-height:260px;position:relative}
+#m2 .chart .cell{position:absolute;inset:0}
+.mfoot{flex:none;font-size:12.5px;color:var(--txt2);padding:8px 0 2px}
+.mfoot button{background:none;border:none;padding:0;font:inherit;color:var(--yel);cursor:pointer;text-decoration:underline dotted}
+.simhelp{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.simhelp h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;color:#fff;font-weight:400}
+.simhelp details{border-bottom:1px solid var(--line);padding:5px 0}
+.simhelp summary{cursor:pointer;color:#fff;font-size:13px}
+.simhelp .body{padding:6px 0 4px;font-size:12.5px;color:var(--txt2)}
+.simhelp ul{margin:0;padding-left:16px}.simhelp li{margin-bottom:3px}
+.simhelp .tw{overflow-x:auto}
+.simhelp table{border-collapse:collapse;font-size:12px;width:100%}
+.simhelp td,.simhelp th{padding:2px 5px;text-align:right;font-weight:400;font-variant-numeric:tabular-nums;vertical-align:top}
+.simhelp td:first-child,.simhelp th:first-child{text-align:left;padding-left:0}
+.simhelp th{color:var(--txt2)}.simhelp td{color:#fff}
+.simhelp small{display:block;color:var(--txt2);font-size:10.5px;white-space:nowrap}
+.simhelp .tw td:first-child{min-width:110px}
+body.in-sim .help{width:520px}
 .scope .short{display:none}
 body.in-sim .top>.grp{display:none}
 .qmap .mapbtns{top:10px;right:10px}
@@ -177,7 +193,7 @@ body.has-scopes .top{column-gap:16px}
   .qbar{position:sticky;bottom:0;z-index:5;background:var(--bg)}
   #m1 .cap .cbars{gap:4px 12px}
   .qhead{grid-template-columns:1fr}.qhead .qread{white-space:normal}
-  .cmpgrid{grid-template-columns:1fr;height:auto}.cmpgrid .c0{height:320px}}
+  #m2.active{overflow-y:auto}.cards{grid-template-columns:1fr 1fr;gap:8px}.card .big{font-size:24px}.card p{font-size:12.5px}#m2 .chart{flex:none;height:320px}}
 @media (max-width:520px){.scope .long{display:none}.scope .short{display:inline}.scopes{gap:10px}.qbar .pdate{min-width:0;font-size:15px}.qbar .mzoom{display:none}}
 </style>
 </head>
@@ -219,7 +235,7 @@ body.has-scopes .top{column-gap:16px}
   <h2>How to use this</h2>
   <dl>
     <dt class="sc">Views</dt><dd class="sc"><b class="allyrs"></b> (preliminary): every US Argo float and US-tagged elephant seal in the region. <b>2022</b>: the same for one year. Both use the same box (36–48°N, 163–123°W). <b>One pair</b>: one float and one seal in 2022, profile by profile.</dd>
-    <dt class="simx">Simulation</dt><dd class="simx">What-if, <b>not observations</b>: virtual floats (hollow circles) drift in a current field estimated from real US Argo floats, 2004–2015. <b>Strategies</b> plays four ways of deploying or sampling them side by side on one timeline: Baseline, Seal-guided deployment, Gap filling (a best-case benchmark) and Adaptive sampling. <b>Compare</b> shows coverage over time, metrics over 10 random seeds, and how well the virtual floats match real ones.</dd>
+    <dt class="simx">Simulation</dt><dd class="simx">What-if, <b>not observations</b>: virtual floats (hollow circles) drift in a current field estimated from real US Argo floats, 2004–2015. <b>Strategies</b> plays four ways of deploying or sampling them side by side on one timeline: Baseline, Seal-guided deployment, Gap filling (a best-case benchmark) and Adaptive sampling. <b>Compare</b> shows what each strategy adds to today’s network, and coverage over time (mean of 10 random seeds with their range).</dd>
     <dt class="sc">Coverage</dt><dd class="sc"><span class="allyrs"></span> and 2022: profiles per grid cell for each platform, and which platform sampled each cell.</dd>
     <dt>Movement</dt><dd>Map of where the floats (white) and seals (orange) went. Press play or drag the timeline.<span class="sc"> In <span class="allyrs"></span> and 2022, <b>Heat map</b> fills in the cells over time and <b>Speed charts</b> shows how fast each platform moves.</span></dd>
     <dt>Profiles</dt><dd><span class="sc"><span class="allyrs"></span> and 2022: mean temperature and salinity with depth. One pair: </span>how each platform samples the water column: its motion, the temperature and salinity sections, and a T–S diagram.</dd>
@@ -229,6 +245,7 @@ body.has-scopes .top{column-gap:16px}
     <dt>Timelines</dt><dd>Ticks mark profiles: white for floats, orange for seals.</dd>
     <dt>+ / –</dt><dd>Zoom the map. Drag to pan. The round button at bottom right switches map views.</dd>
   </dl>
+  <div class="simhelp simx" id="simHelp"></div>
 </div>
 
 <section class="panel active" id="p1">
@@ -293,10 +310,9 @@ body.has-scopes .top{column-gap:16px}
   </div>
 </section>
 <section class="panel spanel" id="m2">
-  <div class="cap"><div class="cbars"></div></div>
-  <div class="cmpgrid"><div class="cell c0"></div><div class="side2" id="mSide"></div></div>
-  <div class="strip" id="mTable"></div>
-  <div class="mnotes" id="mNotes"></div>
+  <div class="cards" id="mCards"></div>
+  <div class="chart"><div class="cell c0"></div></div>
+  <div class="mfoot">Simulation: virtual floats drifting in currents estimated from real US Argo floats, 2004–2015. Details under <button type="button" id="mHelp">How to use this</button>.</div>
 </section>
 <div class="tip" id="tip"></div>
 
@@ -1032,41 +1048,58 @@ function renderSim(p,s){
   MV.tl.build(); MV.li=-1; simDraw();
 }
 function renderCompare(p,s){
-  const M=simPrep(s), V=s.validation, I=s.interest, pr=s.params, main=s.strategies.filter(e=>!e.variant_of), vars=s.strategies.filter(e=>e.variant_of);
-  p.querySelector('.cbars').innerHTML=`<div class="cb"><span class="sim-tag">Simulation</span>${pr.seeds} seeds, mean and min–max band</div>`+
-    main.map(e=>`<div class="cb"><span class="sw" style="background:${SCOL[e.key]}"></span>${e.name}</div>`).join('')+
-    '<div class="cb"><i style="width:22px;height:0;border-top:1.6px dashed #fff;border-radius:0"></i>rolling 2-year seal map</div>';
+  const M=simPrep(s), main=QORDER.map(k=>s.strategies.find(e=>e.key===k)), B=main[0].metrics, mv=(e,k)=>e.metrics[k][0];
+  const rel=(a,b)=>{const r=a/b; return r>=1.5?`${r.toFixed(1)}×`:`${r>=1?'+':'−'}${Math.abs(Math.round((r-1)*100))}%`;};
+  const pct=v=>`${(+v).toFixed(1)}%`, n=v=>Math.round(v).toLocaleString();
+  const card={
+    baseline:e=>({big:'Today’s network',txt:true,what:'the reference for the other three',
+      p:`${s.params.floats} floats released where and when real US floats were; they sample ${pct(mv(e,'coverage_pct'))} of ocean cells in any 90 days.`}),
+    seal:e=>{const a=mv(e,'sameyear_hits_pct'),b=B.sameyear_hits_pct[0]; return {big:rel(a,b),what:'seal hotspots reached each year',
+      p:a>b?`Starting upstream of known seal hotspots, its floats reach ${pct(a)} of each year’s hotspots instead of ${pct(b)}.`
+           :`Hotspots from earlier years were mostly elsewhere later, so it reached fewer of each year’s hotspots (${pct(a)} vs ${pct(b)}).`};},
+    gap:e=>{const a=mv(e,'gap_cellyears'),b=B.gap_cellyears[0]; return {big:rel(a,b),what:'missed cell-years reached',
+      p:`Aiming at the cells today’s network missed reaches ${n(a)} of them instead of ${n(b)}, but it needs hindsight no planner has.`};},
+    adaptive:e=>{const a=mv(e,'coverage_pct'),b=B.coverage_pct[0]; return {big:rel(a,b),what:'ocean cells sampled (90 days)',
+      p:a>=b?`Extra profiles in seal hotspots came without losing coverage elsewhere (${pct(a)} vs ${pct(b)}).`
+            :`Profiling every 15 days outside hotspots leaves more cells empty, and the 2004–2009 hotspots it aims at had mostly moved by 2010–2015.`};}};
+  document.getElementById('mCards').innerHTML=main.map(e=>{const c=card[e.key](e);
+    return `<div class="card" style="--c:${SCOL[e.key]}"><h3>${e.name}${e.key==='gap'?' <span class="bc">· best case</span>':''}</h3>`+
+      `<div class="big${c.txt?' txt':''}">${c.big}</div><div class="what">${c.what}</div><p>${c.p}</p></div>`;}).join('');
   const cell=p.querySelector('.c0');
   if(cell.clientWidth){
-    const n=main[0].curve.mean.length, T=i=>M.t0+i*M.step, ymax=Math.max(...s.strategies.flatMap(e=>e.curve.hi.filter(v=>v!=null)))*1.08;
+    const n0=main[0].curve.mean.length, T=i=>M.t0+i*M.step, ymax=Math.max(...main.flatMap(e=>e.curve.hi.filter(v=>v!=null)))*1.08;
     const yl=[]; for(let y=new Date(M.t0).getUTCFullYear();Date.UTC(y,0,1)<=M.t1;y+=2) yl.push([Date.UTC(y,0,1),String(y)]);
-    const f=frame(cell,{x:[M.t0,M.t1],y:[0,ymax],yt:ticks(0,ymax,niceStep(ymax,4)).map(v=>[v,v+'%']),xt:yl,xgrid:true,ygrid:true,title:'Simulation · ocean cells sampled in the last 90 days',xlab:'year',ylab:'% of ocean cells'});
+    const f=frame(cell,{x:[M.t0,M.t1],y:[0,ymax],yt:ticks(0,ymax,niceStep(ymax,4)).map(v=>[v,v+'%']),xt:yl,xgrid:true,ygrid:true,title:'Ocean cells sampled in the last 90 days',xlab:'year',ylab:'% of ocean cells'});
     const g=clipG(f), line=a=>'M'+a.map((v,i)=>f.X(T(i)).toFixed(1)+','+f.Y(v??0).toFixed(1)).join('L');
-    main.forEach(e=>{ const c=e.curve; el('path',{d:line(c.hi)+'L'+c.lo.map((v,i)=>[i,v]).reverse().map(([i,v])=>f.X(T(i)).toFixed(1)+','+f.Y(v??0).toFixed(1)).join('L')+'Z',fill:SCOL[e.key],opacity:.14},g); });
-    vars.forEach(e=>el('path',{d:line(e.curve.mean),fill:'none',stroke:SCOL[e.variant_of],'stroke-width':1.4,'stroke-dasharray':'5 4'},g));
+    main.forEach(e=>{ const c=e.curve; el('path',{d:line(c.hi)+'L'+c.lo.map((v,i)=>[i,v]).reverse().map(([i,v])=>f.X(T(i)).toFixed(1)+','+f.Y(v??0).toFixed(1)).join('L')+'Z',fill:SCOL[e.key],opacity:.06},g); });
     main.forEach(e=>el('path',{d:line(e.curve.mean),fill:'none',stroke:SCOL[e.key],'stroke-width':1.8},g));
-    onHover(f.svg,(x,y,ev)=>{const i=Math.round((M.t0+(x-f.m.l)/f.pw*(M.t1-M.t0)-M.t0)/M.step); if(i<0||i>=n) return hideTip();
-      showTip(`<b>Simulation · ${fmtDate(T(i))}</b>`+s.strategies.map(e=>`<br>${e.name}: ${e.curve.mean[i]}% (${e.curve.lo[i]}–${e.curve.hi[i]})`).join(''),ev);});
+    onHover(f.svg,(x,y,ev)=>{const i=Math.round((M.t0+(x-f.m.l)/f.pw*(M.t1-M.t0)-M.t0)/M.step); if(i<0||i>=n0) return hideTip();
+      showTip(`<b>Simulation · ${fmtDate(T(i))}</b>`+main.map(e=>`<br><span class="sw" style="background:${SCOL[e.key]}"></span>${e.name}: ${e.curve.mean[i]}%`).join(''),ev);});
   }
-  const ck=(r,a,b)=>a<=r&&r<=b?'ok':'bad', vv=V.values, row=(lab,k,nd,chk)=>`<tr><td>${lab}</td><td>${fmtN(+vv[k][0].toFixed(nd))}</td><td>${fmtN(+vv[k][1].toFixed(nd))}</td><td class="${chk||''}">${(vv[k][1]/vv[k][0]).toFixed(2)}</td></tr>`;
-  const ey=Object.entries(I.eval_by_year||{}), etot=ey.reduce((a,[,n])=>a+n,0), late=ey.filter(([y])=>+y>=2014).reduce((a,[,n])=>a+n,0);
-  document.getElementById('mSide').innerHTML=`<h4>Validation: baseline virtual vs real floats</h4>
-    <table><tr><th></th><th>real</th><th>virtual</th><th>ratio</th></tr>
-    ${row('Median speed (km/day)','speed_median',2,ck(V.checks.speed_ratio,.75,1.25))}${row('Median east–west speed','abs_u_median',2)}${row('Median north–south speed','abs_v_median',2)}
-    ${row('Distance from release, 1 year (km)','disp_1y_km',0,ck(V.checks.disp_1y_ratio,1/1.5,1.5))}${row('Distance from release, 3 years (km)','disp_3y_km',0)}
-    ${row('Mean coverage (%)','coverage_mean_pct',1,ck(V.checks.coverage_ratio,.8,1.2))}${row('Profiles','profiles',0)}</table>
-    <p style="margin:0 0 10px">${V.passed?'<span class="ok">Passed</span>':'<span class="bad">Failed</span>'} (${V.mode}). Limits: speed ±25%, 1-year distance within ×1.5, coverage ±20%.</p>
-    <h4>Seal hotspots shift between years</h4>
-    <p style="margin:0">The interest map that guides the strategies (${I.built_from}, ${I.halves.train.tags} tags, ${I.halves.train.profiles.toLocaleString()} profiles) and the one used to score them (${I.evaluated_on}, ${I.halves.eval.tags} tags, ${I.halves.eval.profiles.toLocaleString()} profiles) overlap little: hotspot overlap (Jaccard) <span class="num">${I.jaccard}</span>, rank correlation of scores <span class="num">${I.rank_corr}</span>. The evaluation half is mostly ${ey.length?`2014–2015 (${Math.round(100*late/Math.max(etot,1))}% of its profiles)`:'recent years'}, so a planner using older seal data only partly anticipates where seals go; the dashed rolling variants use the previous 2 years instead.</p>`;
-  const cols=[['coverage_pct','Coverage, last 90 days (%)'],['ever_pct','Cells ever sampled (%)'],['revisit_days','Hotspot revisit, 2010–2015 (days)'],['sameyear_hits_pct','Same-year hotspot hits (%)'],
-              ['gap_cellyears','Gap cell-years reached'],['profiles','Profiles used'],['disp_1y_km','Distance after 1 year (km)'],['disp_3y_km','Distance after 3 years (km)']];
-  const fm=a=>`${fmtN(a[0])} <span style="color:var(--txt2)">(${fmtN(a[1])}–${fmtN(a[2])})</span>`;
-  document.getElementById('mTable').innerHTML=`<table><tr><th>Simulation, ${pr.seeds} seeds: mean (min–max)</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>`+
-    s.strategies.map(e=>`<tr><td><span class="sw" style="background:${SCOL[e.variant_of||e.key]};margin-left:0"></span>${e.name}${e.key==='gap'?' (best case)':''}</td>${cols.map(c=>`<td>${fm(e.metrics[c[0]])}</td>`).join('')}</tr>`).join('')+'</table>';
-  const cap6=Math.round((Date.UTC(2016,0,1)-Date.UTC(2010,0,1))/DAY);
-  document.getElementById('mNotes').innerHTML=`<h4>Assumptions</h4><ul>${s.assumptions.map(a=>`<li>${a}</li>`).join('')}`+
-    `<li>Hotspot revisit is the median over 2010–2015 hotspot cells of 6 years divided by the profiles there; ${cap6.toLocaleString()} days means more than half of the hotspot cells got no profile.</li></ul>`;
 }
+/* help panel: simulation details (validation, hotspot overlap, all metrics with the rolling variants, assumptions) */
+function simHelpHTML(s){
+  const V=s.validation, vv=V.values, I=s.interest, pr=s.params;
+  const ck=(r,a,b)=>a<=r&&r<=b?'ok':'bad', row=(lab,k,nd,chk)=>`<tr><td>${lab}</td><td>${(+vv[k][0]).toLocaleString(undefined,{minimumFractionDigits:nd,maximumFractionDigits:nd})}</td><td>${(+vv[k][1]).toLocaleString(undefined,{minimumFractionDigits:nd,maximumFractionDigits:nd})}</td><td class="${chk||''}">${(vv[k][1]/vv[k][0]).toFixed(2)}</td></tr>`;
+  const ey=Object.entries(I.eval_by_year||{}), etot=ey.reduce((a,[,v])=>a+v,0), late=ey.filter(([y])=>+y>=2014).reduce((a,[,v])=>a+v,0);
+  const SH={baseline:'Base',seal:'Seal',gap:'Gap',adaptive:'Adapt',seal_roll:'Seal roll',adaptive_roll:'Adapt roll'};
+  const cols=[['coverage_pct','Cells sampled, last 90 days (%)'],['ever_pct','Cells ever sampled (%)'],['sameyear_hits_pct','Seal hotspots reached each year (%)'],
+              ['gap_cellyears','Missed cell-years reached'],['profiles','Profiles used'],['revisit_days','Hotspot revisit, 2010–2015 (days)*'],['disp_1y_km','Distance after 1 year (km)'],['disp_3y_km','Distance after 3 years (km)']];
+  const cap6=Math.round((Date.UTC(2016,0,1)-Date.UTC(2010,0,1))/DAY), fv=v=>v>=100?Math.round(v).toLocaleString():(+v).toFixed(1);
+  const det=(t,b)=>`<details><summary>${t}</summary><div class="body">${b}</div></details>`;
+  return `<h3>Simulation details</h3>`+
+   det('How well virtual floats match real ones',`<table><tr><th></th><th>real</th><th>virtual</th><th>ratio</th></tr>
+    ${row('Speed (km/day)','speed_median',2,ck(V.checks.speed_ratio,.75,1.25))}${row('Distance, 1 year (km)','disp_1y_km',0,ck(V.checks.disp_1y_ratio,1/1.5,1.5))}${row('Distance, 3 years (km)','disp_3y_km',0)}
+    ${row('Coverage (%)','coverage_mean_pct',1,ck(V.checks.coverage_ratio,.8,1.2))}${row('Profiles','profiles',0)}</table>
+    <p style="margin:6px 0 0">${V.passed?'<span class="ok">Passed</span>':'<span class="bad">Failed</span>'}: ${V.mode}. Limits: speed ±25%, 1-year distance within ×1.5, coverage ±20%.</p>`)+
+   det('Seal hotspots shift between years',`The map that guides the strategies (${I.built_from}, ${I.halves.train.tags} tags) and the one that scores them (${I.evaluated_on}, ${I.halves.eval.tags} tags, ${ey.length?`${Math.round(100*late/Math.max(etot,1))}% of profiles from 2014–2015`:''}) overlap little: hotspot overlap (Jaccard) ${I.jaccard}, rank correlation ${I.rank_corr}. Rolling variants use the previous 2 years of seals instead.`)+
+   det(`All results (${pr.seeds} seeds, incl. rolling variants)`,`<div class="tw"><table><tr><th>mean (min–max)</th>${s.strategies.map(e=>`<th>${SH[e.key]||e.key}</th>`).join('')}</tr>`+
+     cols.map(([k,l])=>`<tr><td>${l}</td>${s.strategies.map(e=>{const m=e.metrics[k];return `<td>${fv(m[0])}<small>${fv(m[1])}–${fv(m[2])}</small></td>`;}).join('')}</tr>`).join('')+
+     `</table></div><p style="margin:6px 0 0">Roll = rolling 2-year seal map. *Median over 2010–2015 hotspot cells of 6 years ÷ profiles there; ${cap6.toLocaleString()} days means most hotspot cells got no profile.</p>`)+
+   det('Assumptions',`<ul>${s.assumptions.map(a=>`<li>${a}</li>`).join('')}</ul>`);
+}
+if(SIM) document.getElementById('simHelp').innerHTML=simHelpHTML(SIM);
+document.getElementById('mHelp').addEventListener('click',()=>{setHelp(true);const d=document.querySelector('#simHelp details');if(d){d.open=true;d.scrollIntoView({block:'nearest'});}});
 document.getElementById('mInt').addEventListener('click',e=>{MV.interest=!MV.interest;e.currentTarget.setAttribute('aria-pressed',MV.interest);simDraw();});
 document.getElementById('mHeat').addEventListener('click',e=>{MV.heat=!MV.heat;e.currentTarget.setAttribute('aria-pressed',MV.heat);simDraw();});
 (()=>{ const b=document.getElementById('mPlay'); b.innerHTML=PLAY_SM;
